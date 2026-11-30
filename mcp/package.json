@@ -1,0 +1,44 @@
+{
+  "name": "@superfoundry/mcp",
+  "version": "0.1.0",
+  "description": "Foundry Gateway MCP server: search certified chips and modules, and get circuit-board cost and ship-time estimates. No account needed.",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "foundry-mcp": "dist/bin/stdio.js",
+    "foundry-mcp-http": "dist/bin/http.js"
+  },
+  "files": [
+    "dist",
+    "public",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "dev:http": "tsx src/bin/http.ts",
+    "dev:stdio": "tsx src/bin/stdio.ts",
+    "start": "node dist/bin/http.js",
+    "openapi": "tsx scripts/write-openapi.ts"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "express": "^5.3.0",
+    "zod": "^3.25.76",
+    "zod-to-json-schema": "^3.25.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.7"
+  }
+}

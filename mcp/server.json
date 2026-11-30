@@ -1,0 +1,9 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.ashizen/foundry-gateway",
+  "title": "Foundry Gateway",
+  "description": "Search certified chips and modules, and estimate circuit-board cost and delivery. Free, no key.",
+  "version": "0.1.0",
+  "repository": { "url": "https://github.com/ashizen/superfoundry", "source": "github", "subfolder": "mcp" },
+  "remotes": [{ "type": "streamable-http", "url": "https://gateway.superfoundry.example/mcp" }]
+}
