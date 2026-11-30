@@ -1,0 +1,45 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "microchip/mcp73831",
+  "kind": "chip",
+  "mpn": "MCP73831",
+  "manufacturer": "Microchip",
+  "name": "MCP73831 Li-ion charge controller",
+  "category": "power-charger",
+  "description": "Minimal single-cell Li-ion/Li-po linear charger, programmable up to 500 mA with one resistor. Common on hobby boards.",
+  "lifecycle": "active",
+  "tags": [
+    "power",
+    "battery",
+    "charger",
+    "simple"
+  ],
+  "interfaces": [],
+  "specs": {
+    "chargeCurrentA": 0.5,
+    "vinV": {
+      "min": 3.75,
+      "max": 6.0
+    }
+  },
+  "antenna": {
+    "type": "none"
+  },
+  "certifications": [],
+  "footprint": {
+    "package": "SOT-23-5",
+    "kicadSymbol": "Battery_Management:MCP73831-2-OT"
+  },
+  "productUrl": "https://www.microchip.com/en-us/product/MCP73831",
+  "referenceDesigns": [],
+  "firmware": [],
+  "pairings": [],
+  "sources": [
+    {
+      "url": "https://www.microchip.com/en-us/product/MCP73831",
+      "title": "MCP73831 Li-ion charge controller product page"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

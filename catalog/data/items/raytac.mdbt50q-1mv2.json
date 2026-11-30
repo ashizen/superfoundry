@@ -1,0 +1,109 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "raytac/mdbt50q-1mv2",
+  "kind": "module",
+  "mpn": "MDBT50Q-1MV2",
+  "manufacturer": "Raytac",
+  "name": "MDBT50Q-1MV2 Bluetooth LE module",
+  "category": "ble-module",
+  "description": "Pre-certified nRF52840 module with chip antenna, widely used on hobby boards such as Adafruit Feather nRF52840.",
+  "lifecycle": "active",
+  "tags": [
+    "ble",
+    "thread",
+    "usb",
+    "pre-certified"
+  ],
+  "chip": "nordic/nrf52840",
+  "interfaces": [
+    "SPI",
+    "QSPI",
+    "I2C",
+    "I2S",
+    "UART",
+    "USB",
+    "PDM",
+    "ADC",
+    "NFC-A",
+    "GPIO"
+  ],
+  "specs": {
+    "core": "Arm Cortex-M4F @ 64 MHz",
+    "radios": [
+      "ble-5",
+      "802.15.4"
+    ],
+    "flashMB": 1,
+    "ramKB": 256
+  },
+  "antenna": {
+    "type": "chip"
+  },
+  "certifications": [
+    {
+      "scheme": "FCC",
+      "id": "SH6MDBT50Q",
+      "holder": "Raytac Corporation",
+      "granteeCode": "SH6",
+      "status": "unverified",
+      "approvalType": "unknown",
+      "claimSource": {
+        "url": "https://www.raytac.com/product/ins.php?index_id=89",
+        "title": "Raytac MDBT50Q product page"
+      }
+    },
+    {
+      "scheme": "ISED",
+      "id": "8017A-MDBT50Q",
+      "holder": "Raytac Corporation",
+      "granteeCode": "8017A",
+      "status": "unverified",
+      "approvalType": "unknown",
+      "claimSource": {
+        "url": "https://www.raytac.com/product/ins.php?index_id=89",
+        "title": "Raytac MDBT50Q product page"
+      }
+    }
+  ],
+  "footprint": {
+    "package": "SMD module, castellated pads"
+  },
+  "productUrl": "https://www.raytac.com/product/ins.php?index_id=89",
+  "referenceDesigns": [],
+  "firmware": [
+    {
+      "title": "nRF Connect SDK",
+      "url": "https://github.com/nrfconnect/sdk-nrf",
+      "license": "LicenseRef-Nordic-5-Clause",
+      "kind": "sdk"
+    },
+    {
+      "title": "Zephyr RTOS",
+      "url": "https://github.com/zephyrproject-rtos/zephyr",
+      "license": "Apache-2.0",
+      "kind": "rtos"
+    },
+    {
+      "title": "CircuitPython",
+      "url": "https://github.com/adafruit/circuitpython",
+      "license": "MIT",
+      "kind": "framework"
+    }
+  ],
+  "pairings": [
+    {
+      "id": "nordic/nrf52840",
+      "note": "SoC inside the module.",
+      "relation": "contains",
+      "evidence": "vendor-reference"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.raytac.com/product/ins.php?index_id=89",
+      "title": "Raytac MDBT50Q product page"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

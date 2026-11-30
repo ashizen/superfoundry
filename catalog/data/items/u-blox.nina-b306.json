@@ -1,0 +1,131 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "u-blox/nina-b306",
+  "kind": "module",
+  "mpn": "NINA-B306",
+  "manufacturer": "u-blox",
+  "name": "NINA-B306 Bluetooth LE module",
+  "category": "ble-module",
+  "description": "Pre-certified nRF52840 module with an internal PCB antenna, open CPU (you run your own firmware on the nRF52840).",
+  "lifecycle": "active",
+  "tags": [
+    "ble",
+    "thread",
+    "usb",
+    "pre-certified",
+    "open-cpu"
+  ],
+  "chip": "nordic/nrf52840",
+  "interfaces": [
+    "SPI",
+    "QSPI",
+    "I2C",
+    "I2S",
+    "UART",
+    "USB",
+    "PDM",
+    "ADC",
+    "NFC-A",
+    "GPIO"
+  ],
+  "specs": {
+    "core": "Arm Cortex-M4F @ 64 MHz",
+    "radios": [
+      "ble-5",
+      "802.15.4"
+    ],
+    "flashMB": 1,
+    "ramKB": 256,
+    "dimensionsMm": {
+      "w": 10,
+      "l": 15,
+      "h": 2.2
+    }
+  },
+  "antenna": {
+    "type": "pcb-trace",
+    "notes": "NINA-B301 is the variant with an antenna pin for an external antenna."
+  },
+  "certifications": [
+    {
+      "scheme": "FCC",
+      "id": "XPYNINAB30",
+      "holder": "u-blox AG",
+      "granteeCode": "XPY",
+      "status": "unverified",
+      "approvalType": "unknown",
+      "conditions": [
+        "Antenna conditions apply: NINA-B306 is covered with its internal antenna; NINA-B301 only with the antennas listed in the grant."
+      ],
+      "claimSource": {
+        "url": "https://www.u-blox.com/en/product/nina-b30-series-open-cpu",
+        "title": "u-blox NINA-B30 series page"
+      }
+    },
+    {
+      "scheme": "ISED",
+      "id": "8595A-NINAB30",
+      "holder": "u-blox AG",
+      "granteeCode": "8595A",
+      "status": "unverified",
+      "approvalType": "unknown",
+      "claimSource": {
+        "url": "https://www.u-blox.com/en/product/nina-b30-series-open-cpu",
+        "title": "u-blox NINA-B30 series page"
+      }
+    }
+  ],
+  "footprint": {
+    "package": "LGA module 10 x 15 mm"
+  },
+  "productUrl": "https://www.u-blox.com/en/product/nina-b30-series-open-cpu",
+  "referenceDesigns": [],
+  "firmware": [
+    {
+      "title": "nRF Connect SDK",
+      "url": "https://github.com/nrfconnect/sdk-nrf",
+      "license": "LicenseRef-Nordic-5-Clause",
+      "kind": "sdk"
+    },
+    {
+      "title": "Zephyr RTOS",
+      "url": "https://github.com/zephyrproject-rtos/zephyr",
+      "license": "Apache-2.0",
+      "kind": "rtos"
+    },
+    {
+      "title": "ubxlib (u-blox portable C library)",
+      "url": "https://github.com/u-blox/ubxlib",
+      "license": "Apache-2.0",
+      "kind": "driver"
+    }
+  ],
+  "pairings": [
+    {
+      "id": "nordic/nrf52840",
+      "note": "SoC inside the module.",
+      "relation": "contains",
+      "evidence": "vendor-reference"
+    },
+    {
+      "id": "st/lis3dh",
+      "note": "Accelerometer on I2C/SPI; Zephyr ships a LIS3DH driver.",
+      "relation": "sensor",
+      "evidence": "official-driver"
+    },
+    {
+      "id": "microchip/mcp73831",
+      "note": "Simple 500 mA Li-ion charger for small battery wearables.",
+      "relation": "power",
+      "evidence": "untested"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.u-blox.com/en/product/nina-b30-series-open-cpu",
+      "title": "u-blox NINA-B30 series page"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

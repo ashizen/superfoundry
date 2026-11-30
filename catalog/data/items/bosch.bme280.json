@@ -1,0 +1,74 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "bosch/bme280",
+  "kind": "chip",
+  "mpn": "BME280",
+  "manufacturer": "Bosch Sensortec",
+  "name": "BME280 humidity, pressure and temperature sensor",
+  "category": "sensor-environmental",
+  "description": "Combined humidity, barometric pressure and temperature sensor in a tiny metal-lid LGA package.",
+  "lifecycle": "active",
+  "tags": [
+    "sensor",
+    "environmental",
+    "humidity",
+    "pressure",
+    "temperature"
+  ],
+  "interfaces": [
+    "I2C",
+    "SPI"
+  ],
+  "specs": {
+    "supplyV": {
+      "min": 1.71,
+      "max": 3.6
+    }
+  },
+  "antenna": {
+    "type": "none"
+  },
+  "certifications": [],
+  "footprint": {
+    "package": "LGA-8 2.5x2.5 mm",
+    "kicadSymbol": "Sensor:BME280"
+  },
+  "productUrl": "https://www.bosch-sensortec.com/products/environmental-sensors/humidity-sensors-bme280/",
+  "referenceDesigns": [],
+  "firmware": [
+    {
+      "title": "Bosch BME280 Sensor API",
+      "url": "https://github.com/boschsensortec/BME280_SensorAPI",
+      "license": "BSD-3-Clause",
+      "kind": "driver"
+    },
+    {
+      "title": "Zephyr RTOS",
+      "url": "https://github.com/zephyrproject-rtos/zephyr",
+      "license": "Apache-2.0",
+      "kind": "rtos"
+    }
+  ],
+  "pairings": [
+    {
+      "id": "espressif/esp32-s3-wroom-1",
+      "note": "Common I2C environmental sensor for ESP32 builds.",
+      "relation": "works-with",
+      "evidence": "official-driver"
+    },
+    {
+      "id": "raspberrypi/pico-w",
+      "note": "Common I2C environmental sensor for Pico builds.",
+      "relation": "works-with",
+      "evidence": "official-driver"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.bosch-sensortec.com/products/environmental-sensors/humidity-sensors-bme280/",
+      "title": "BME280 humidity, pressure and temperature sensor product page"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

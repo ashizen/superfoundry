@@ -1,0 +1,81 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "u-blox/max-m10s",
+  "kind": "module",
+  "mpn": "MAX-M10S",
+  "manufacturer": "u-blox",
+  "name": "MAX-M10S GNSS module",
+  "category": "gnss-module",
+  "description": "Low-power multi-constellation GNSS receiver module (GPS, Galileo, GLONASS, BeiDou) with UART and I2C. Receive-only, so it needs no transmitter grant.",
+  "lifecycle": "active",
+  "tags": [
+    "gnss",
+    "gps",
+    "low-power",
+    "receive-only"
+  ],
+  "interfaces": [
+    "UART",
+    "I2C"
+  ],
+  "specs": {
+    "radios": [
+      "gnss-l1"
+    ],
+    "supplyV": {
+      "min": 2.7,
+      "max": 3.6
+    },
+    "dimensionsMm": {
+      "w": 9.7,
+      "l": 10.1,
+      "h": 2.5
+    }
+  },
+  "antenna": {
+    "type": "external-pad",
+    "notes": "Needs a passive or active GNSS antenna on the RF input pad."
+  },
+  "certifications": [],
+  "footprint": {
+    "package": "LCC module 9.7 x 10.1 mm"
+  },
+  "productUrl": "https://www.u-blox.com/en/product/max-m10-series",
+  "referenceDesigns": [],
+  "firmware": [
+    {
+      "title": "ubxlib (u-blox portable C library)",
+      "url": "https://github.com/u-blox/ubxlib",
+      "license": "Apache-2.0",
+      "kind": "driver"
+    },
+    {
+      "title": "Zephyr RTOS",
+      "url": "https://github.com/zephyrproject-rtos/zephyr",
+      "license": "Apache-2.0",
+      "kind": "rtos"
+    }
+  ],
+  "pairings": [
+    {
+      "id": "espressif/esp32-s3-wroom-1",
+      "note": "GNSS over UART for trackers.",
+      "relation": "peripheral",
+      "evidence": "untested"
+    },
+    {
+      "id": "u-blox/nina-b306",
+      "note": "Low-power BLE tracker pairing.",
+      "relation": "peripheral",
+      "evidence": "untested"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.u-blox.com/en/product/max-m10-series",
+      "title": "u-blox MAX-M10 series page"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

@@ -1,0 +1,98 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "espressif/esp32-c3",
+  "kind": "chip",
+  "mpn": "ESP32-C3",
+  "manufacturer": "Espressif",
+  "name": "ESP32-C3 SoC",
+  "category": "wifi-ble-soc",
+  "description": "Low-cost single-core RISC-V SoC with 2.4 GHz Wi-Fi 4 and Bluetooth LE 5, built-in USB Serial/JTAG.",
+  "lifecycle": "active",
+  "tags": [
+    "wifi",
+    "ble",
+    "risc-v",
+    "low-cost"
+  ],
+  "interfaces": [
+    "SPI",
+    "I2C",
+    "I2S",
+    "UART",
+    "USB-Serial-JTAG",
+    "ADC",
+    "TWAI",
+    "GPIO"
+  ],
+  "specs": {
+    "core": "RISC-V @ 160 MHz",
+    "radios": [
+      "wifi-2.4-n",
+      "ble-5"
+    ],
+    "ramKB": 400,
+    "supplyV": {
+      "min": 3.0,
+      "max": 3.6
+    }
+  },
+  "antenna": {
+    "type": "none",
+    "notes": "Bare chip: needs an RF design and its own certification."
+  },
+  "certifications": [],
+  "footprint": {
+    "package": "QFN32 5x5 mm",
+    "pinCount": 32
+  },
+  "datasheetUrl": "https://www.espressif.com/sites/default/files/documentation/esp32-c3_datasheet_en.pdf",
+  "productUrl": "https://www.espressif.com/en/products/socs/esp32-c3",
+  "referenceDesigns": [],
+  "firmware": [
+    {
+      "title": "ESP-IDF (Espressif IoT Development Framework)",
+      "url": "https://github.com/espressif/esp-idf",
+      "license": "Apache-2.0",
+      "kind": "sdk"
+    },
+    {
+      "title": "Arduino core for ESP32",
+      "url": "https://github.com/espressif/arduino-esp32",
+      "license": "LGPL-2.1",
+      "kind": "framework"
+    },
+    {
+      "title": "MicroPython",
+      "url": "https://github.com/micropython/micropython",
+      "license": "MIT",
+      "kind": "framework"
+    },
+    {
+      "title": "Zephyr RTOS",
+      "url": "https://github.com/zephyrproject-rtos/zephyr",
+      "license": "Apache-2.0",
+      "kind": "rtos"
+    },
+    {
+      "title": "ESPHome",
+      "url": "https://github.com/esphome/esphome",
+      "kind": "application"
+    }
+  ],
+  "pairings": [
+    {
+      "id": "espressif/esp32-c3-mini-1",
+      "note": "Certified module built on this SoC.",
+      "relation": "contains",
+      "evidence": "vendor-reference"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.espressif.com/en/products/socs/esp32-c3",
+      "title": "Espressif ESP32-C3 product page"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

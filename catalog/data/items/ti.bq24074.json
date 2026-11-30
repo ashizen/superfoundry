@@ -1,0 +1,41 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "ti/bq24074",
+  "kind": "chip",
+  "mpn": "BQ24074",
+  "manufacturer": "Texas Instruments",
+  "name": "BQ24074 Li-ion charger with power path",
+  "category": "power-charger",
+  "description": "1.5 A single-cell Li-ion/Li-po linear charger with dynamic power-path management, so the device runs from USB while the battery charges.",
+  "lifecycle": "active",
+  "tags": [
+    "power",
+    "battery",
+    "charger",
+    "usb"
+  ],
+  "interfaces": [],
+  "specs": {
+    "chargeCurrentA": 1.5
+  },
+  "antenna": {
+    "type": "none"
+  },
+  "certifications": [],
+  "footprint": {
+    "package": "VQFN-16 3x3 mm"
+  },
+  "datasheetUrl": "https://www.ti.com/lit/ds/symlink/bq24074.pdf",
+  "productUrl": "https://www.ti.com/product/BQ24074",
+  "referenceDesigns": [],
+  "firmware": [],
+  "pairings": [],
+  "sources": [
+    {
+      "url": "https://www.ti.com/product/BQ24074",
+      "title": "BQ24074 Li-ion charger with power path product page"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

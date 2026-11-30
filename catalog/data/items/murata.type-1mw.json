@@ -1,0 +1,80 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "murata/type-1mw",
+  "kind": "module",
+  "mpn": "LBEE5HY1MW",
+  "manufacturer": "Murata",
+  "name": "Type 1MW dual-band Wi-Fi and Bluetooth module",
+  "category": "wifi-bt-radio-module",
+  "description": "Pre-certified dual-band (2.4 and 5 GHz) Wi-Fi 5 and Bluetooth 5 radio module (Infineon CYW43455) for Linux hosts.",
+  "lifecycle": "active",
+  "tags": [
+    "wifi",
+    "wifi-5ghz",
+    "bluetooth",
+    "radio-only",
+    "linux",
+    "pre-certified"
+  ],
+  "interfaces": [
+    "SDIO",
+    "UART",
+    "PCM"
+  ],
+  "specs": {
+    "radios": [
+      "wifi-2.4-ac",
+      "wifi-5-ac",
+      "bt-5"
+    ],
+    "hostRequired": true
+  },
+  "antenna": {
+    "type": "external-pad",
+    "notes": "Approved only with the antenna types and gains listed in the grant. 5 GHz use has extra DFS and indoor rules."
+  },
+  "certifications": [
+    {
+      "scheme": "FCC",
+      "id": "VPYLB1MW",
+      "holder": "Murata Manufacturing Co., Ltd.",
+      "granteeCode": "VPY",
+      "status": "unverified",
+      "approvalType": "unknown",
+      "conditions": [
+        "Antenna must match a type and gain listed in the grant."
+      ],
+      "claimSource": {
+        "url": "https://www.murata.com/en-us/products/connectivitymodule/wi-fi-bluetooth/overview/lineup/type1mw",
+        "title": "Murata Type 1MW page"
+      }
+    },
+    {
+      "scheme": "ISED",
+      "id": "772C-LB1MW",
+      "holder": "Murata Manufacturing Co., Ltd.",
+      "granteeCode": "772C",
+      "status": "unverified",
+      "approvalType": "unknown",
+      "claimSource": {
+        "url": "https://www.murata.com/en-us/products/connectivitymodule/wi-fi-bluetooth/overview/lineup/type1mw",
+        "title": "Murata Type 1MW page"
+      }
+    }
+  ],
+  "footprint": {
+    "package": "LGA module"
+  },
+  "productUrl": "https://www.murata.com/en-us/products/connectivitymodule/wi-fi-bluetooth/overview/lineup/type1mw",
+  "referenceDesigns": [],
+  "firmware": [],
+  "pairings": [],
+  "sources": [
+    {
+      "url": "https://www.murata.com/en-us/products/connectivitymodule/wi-fi-bluetooth/overview/lineup/type1mw",
+      "title": "Murata Type 1MW page"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

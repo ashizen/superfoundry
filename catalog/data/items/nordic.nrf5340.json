@@ -1,0 +1,82 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "nordic/nrf5340",
+  "kind": "chip",
+  "mpn": "nRF5340",
+  "manufacturer": "Nordic Semiconductor",
+  "name": "nRF5340 SoC",
+  "category": "ble-soc",
+  "description": "Dual-core Cortex-M33 Bluetooth LE SoC (application core plus network core) with LE Audio support and Arm TrustZone.",
+  "lifecycle": "active",
+  "tags": [
+    "ble",
+    "le-audio",
+    "thread",
+    "dual-core",
+    "security"
+  ],
+  "interfaces": [
+    "SPI",
+    "QSPI",
+    "I2C",
+    "I2S",
+    "UART",
+    "USB",
+    "PDM",
+    "ADC",
+    "NFC-A",
+    "GPIO"
+  ],
+  "specs": {
+    "core": "Arm Cortex-M33 @ 128 MHz + Cortex-M33 @ 64 MHz",
+    "radios": [
+      "ble-5",
+      "802.15.4"
+    ],
+    "flashMB": 1.25,
+    "ramKB": 576,
+    "supplyV": {
+      "min": 1.7,
+      "max": 5.5
+    }
+  },
+  "antenna": {
+    "type": "none",
+    "notes": "Bare chip: needs an RF design and its own certification."
+  },
+  "certifications": [],
+  "footprint": {
+    "package": "aQFN94 7x7 mm",
+    "pinCount": 94
+  },
+  "productUrl": "https://www.nordicsemi.com/Products/nRF5340",
+  "referenceDesigns": [
+    {
+      "title": "nRF5340 DK",
+      "url": "https://www.nordicsemi.com/Products/Development-hardware/nRF5340-DK"
+    }
+  ],
+  "firmware": [
+    {
+      "title": "nRF Connect SDK",
+      "url": "https://github.com/nrfconnect/sdk-nrf",
+      "license": "LicenseRef-Nordic-5-Clause",
+      "kind": "sdk"
+    },
+    {
+      "title": "Zephyr RTOS",
+      "url": "https://github.com/zephyrproject-rtos/zephyr",
+      "license": "Apache-2.0",
+      "kind": "rtos"
+    }
+  ],
+  "pairings": [],
+  "sources": [
+    {
+      "url": "https://www.nordicsemi.com/Products/nRF5340",
+      "title": "Nordic nRF5340 product page"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

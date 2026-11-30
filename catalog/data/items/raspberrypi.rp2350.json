@@ -1,0 +1,97 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "raspberrypi/rp2350",
+  "kind": "chip",
+  "mpn": "RP2350",
+  "manufacturer": "Raspberry Pi",
+  "name": "RP2350 microcontroller",
+  "category": "mcu",
+  "description": "Successor to RP2040 with dual Cortex-M33 or Hazard3 RISC-V cores, 520 KB SRAM, Arm TrustZone and secure boot.",
+  "lifecycle": "active",
+  "tags": [
+    "mcu",
+    "pio",
+    "usb",
+    "security",
+    "risc-v"
+  ],
+  "interfaces": [
+    "SPI",
+    "QSPI",
+    "I2C",
+    "UART",
+    "USB",
+    "PIO",
+    "HSTX",
+    "ADC",
+    "PWM",
+    "GPIO"
+  ],
+  "specs": {
+    "core": "2x Arm Cortex-M33 or 2x Hazard3 RISC-V @ 150 MHz",
+    "ramKB": 520
+  },
+  "antenna": {
+    "type": "none"
+  },
+  "certifications": [],
+  "footprint": {
+    "package": "QFN60 7x7 mm (RP2350A) or QFN80 10x10 mm (RP2350B)"
+  },
+  "datasheetUrl": "https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf",
+  "productUrl": "https://www.raspberrypi.com/products/rp2350/",
+  "referenceDesigns": [
+    {
+      "title": "Hardware design with RP2350",
+      "url": "https://datasheets.raspberrypi.com/rp2350/hardware-design-with-rp2350.pdf"
+    }
+  ],
+  "firmware": [
+    {
+      "title": "Raspberry Pi Pico SDK",
+      "url": "https://github.com/raspberrypi/pico-sdk",
+      "license": "BSD-3-Clause",
+      "kind": "sdk"
+    },
+    {
+      "title": "Pico SDK examples",
+      "url": "https://github.com/raspberrypi/pico-examples",
+      "license": "BSD-3-Clause",
+      "kind": "example"
+    },
+    {
+      "title": "MicroPython",
+      "url": "https://github.com/micropython/micropython",
+      "license": "MIT",
+      "kind": "framework"
+    },
+    {
+      "title": "CircuitPython",
+      "url": "https://github.com/adafruit/circuitpython",
+      "license": "MIT",
+      "kind": "framework"
+    },
+    {
+      "title": "Arduino-Pico core",
+      "url": "https://github.com/earlephilhower/arduino-pico",
+      "license": "LGPL-2.1",
+      "kind": "framework"
+    }
+  ],
+  "pairings": [
+    {
+      "id": "raspberrypi/pico-2-w",
+      "note": "Certified wireless board built on this chip.",
+      "relation": "contains",
+      "evidence": "vendor-reference"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://datasheets.raspberrypi.com/rp2350/rp2350-datasheet.pdf",
+      "title": "RP2350 datasheet"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

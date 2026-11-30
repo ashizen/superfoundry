@@ -1,0 +1,150 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "espressif/esp32-c6-wroom-1",
+  "kind": "module",
+  "mpn": "ESP32-C6-WROOM-1",
+  "manufacturer": "Espressif",
+  "name": "ESP32-C6-WROOM-1 module",
+  "category": "wifi-ble-module",
+  "description": "Pre-certified ESP32-C6 module with PCB antenna: Wi-Fi 6, Bluetooth LE and 802.15.4 for Matter-over-Thread or Wi-Fi devices.",
+  "lifecycle": "active",
+  "tags": [
+    "wifi6",
+    "ble",
+    "thread",
+    "zigbee",
+    "matter",
+    "pre-certified"
+  ],
+  "chip": "espressif/esp32-c6",
+  "interfaces": [
+    "SPI",
+    "I2C",
+    "I2S",
+    "UART",
+    "USB-Serial-JTAG",
+    "ADC",
+    "TWAI",
+    "GPIO"
+  ],
+  "specs": {
+    "core": "RISC-V HP @ 160 MHz + LP core",
+    "radios": [
+      "wifi-2.4-ax",
+      "ble-5",
+      "802.15.4"
+    ],
+    "flashMB": 8,
+    "supplyV": {
+      "min": 3.0,
+      "max": 3.6
+    },
+    "dimensionsMm": {
+      "w": 18,
+      "l": 25.5,
+      "h": 3.2
+    }
+  },
+  "antenna": {
+    "type": "pcb-trace",
+    "notes": "ESP32-C6-WROOM-1U is the U.FL variant."
+  },
+  "certifications": [
+    {
+      "scheme": "FCC",
+      "id": "2AC7Z-ESPC6WROOM1",
+      "holder": "Espressif Systems (Shanghai) Co., Ltd.",
+      "granteeCode": "2AC7Z",
+      "status": "unverified",
+      "approvalType": "unknown",
+      "conditions": [
+        "Covers the module with its own on-module antenna only; another antenna needs a new or permissive-change grant.",
+        "Keep the antenna keep-out area and placement from Espressif's hardware design guidelines.",
+        "Host product label must show 'Contains FCC ID: 2AC7Z-ESPC6WROOM1' and 'Contains IC: 21098-ESPC6WROOM1'.",
+        "The finished product still needs its own unintentional-emitter (FCC Part 15B / ICES-003) compliance."
+      ],
+      "claimSource": {
+        "url": "https://www.espressif.com/en/support/documents/certificates",
+        "title": "Espressif certificates page"
+      }
+    },
+    {
+      "scheme": "ISED",
+      "id": "21098-ESPC6WROOM1",
+      "holder": "Espressif Systems (Shanghai) Co., Ltd.",
+      "granteeCode": "21098",
+      "status": "unverified",
+      "approvalType": "unknown",
+      "conditions": [
+        "Covers the module with its own on-module antenna only; another antenna needs a new or permissive-change grant.",
+        "Keep the antenna keep-out area and placement from Espressif's hardware design guidelines.",
+        "Host product label must show 'Contains FCC ID: 2AC7Z-ESPC6WROOM1' and 'Contains IC: 21098-ESPC6WROOM1'.",
+        "The finished product still needs its own unintentional-emitter (FCC Part 15B / ICES-003) compliance."
+      ],
+      "claimSource": {
+        "url": "https://www.espressif.com/en/support/documents/certificates",
+        "title": "Espressif certificates page"
+      }
+    }
+  ],
+  "footprint": {
+    "package": "SMD module 18 x 25.5 mm, castellated pads"
+  },
+  "datasheetUrl": "https://www.espressif.com/sites/default/files/documentation/esp32-c6-wroom-1_wroom-1u_datasheet_en.pdf",
+  "productUrl": "https://www.espressif.com/en/products/modules",
+  "referenceDesigns": [
+    {
+      "title": "ESP32-C6-DevKitC-1 user guide and schematics",
+      "url": "https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/index.html"
+    },
+    {
+      "title": "ESP32-C6 hardware design guidelines",
+      "url": "https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32c6/index.html"
+    }
+  ],
+  "firmware": [
+    {
+      "title": "ESP-IDF (Espressif IoT Development Framework)",
+      "url": "https://github.com/espressif/esp-idf",
+      "license": "Apache-2.0",
+      "kind": "sdk"
+    },
+    {
+      "title": "Arduino core for ESP32",
+      "url": "https://github.com/espressif/arduino-esp32",
+      "license": "LGPL-2.1",
+      "kind": "framework"
+    },
+    {
+      "title": "Zephyr RTOS",
+      "url": "https://github.com/zephyrproject-rtos/zephyr",
+      "license": "Apache-2.0",
+      "kind": "rtos"
+    },
+    {
+      "title": "ESPHome",
+      "url": "https://github.com/esphome/esphome",
+      "kind": "application"
+    }
+  ],
+  "pairings": [
+    {
+      "id": "espressif/esp32-c6",
+      "note": "SoC inside the module.",
+      "relation": "contains",
+      "evidence": "vendor-reference"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.espressif.com/sites/default/files/documentation/esp32-c6-wroom-1_wroom-1u_datasheet_en.pdf",
+      "title": "ESP32-C6-WROOM-1/1U datasheet"
+    },
+    {
+      "url": "https://www.espressif.com/en/support/documents/certificates",
+      "title": "Espressif certificates page"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}
