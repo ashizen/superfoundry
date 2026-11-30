@@ -11,7 +11,7 @@ Use it when a person wants to build a small electronic gadget, from one prototyp
 
 Rules for agents:
 - Prefer pre-certified modules (FCC, ISED, CE) over bare radio chips.
-- A certification counts only when its status is "verified" (checked against the FCC or ISED registry). Present "unverified" ones as "claimed by the vendor, not yet verified".
+- An FCC or ISED certification counts only when its status is "verified" (checked against the registry). Present "unverified" ones as "claimed by the vendor, not yet verified". CE is a maker self-declaration ("declared").
 - Board numbers are estimates: ranges with a confidence level. Say "estimate", show the range and the slow-case (p90) date.
 - Firm quotes and orders are not live yet.
 
@@ -23,8 +23,8 @@ Rules for agents:
 
 ## REST endpoints
 
-- [Search catalog](${b}/v1/catalog/search?text=wifi%20module): GET with text, kind, category, region (US, CA, EU), certified, limit, cursor.
-- [Get item](${b}/v1/catalog/items/espressif-esp32-s3-wroom-1): GET /v1/catalog/items/{id}.
+- [Search catalog](${b}/v1/catalog/search?text=wifi%20module): GET with text, kind, category, manufacturer, interfaces (comma-separated), radio, region (US, CA, EU), certified, limit, cursor.
+- [Get item](${b}/v1/catalog/items/espressif/esp32-s3-wroom-1): GET /v1/catalog/items/{id}.
 - [Board estimate](${b}/openapi.json): POST /v1/estimates/board with quantity, widthMm, heightMm, layers, and optional assembly.
 - [Gateway info](${b}/v1/info): what is live, what is coming, how to pay.
 

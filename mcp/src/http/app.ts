@@ -13,6 +13,7 @@ function parseSearchQuery(q: Request["query"]) {
   for (const [k, v] of Object.entries(q)) {
     if (typeof v !== "string" || v === "") continue;
     if (k === "limit") out[k] = Number(v);
+    else if (k === "interfaces") out[k] = v.split(",").map((s) => s.trim()).filter(Boolean);
     else if (k === "certified") out[k] = v === "true" || v === "1";
     else out[k] = v;
   }
@@ -66,10 +67,13 @@ export function createApp(service: GatewayService, config: GatewayConfig) {
     }
   });
 
-  app.get("/v1/catalog/items/:id", async (req, res, next) => {
+  // Ids look like "espressif/esp32-s3-wroom-1", so the id spans path segments.
+  app.get("/v1/catalog/items/*id", async (req, res, next) => {
     try {
-      const item = await service.getCatalogItem({ id: req.params.id });
-      if (!item) return void res.status(404).json({ error: `No catalog item with id "${req.params.id}"` });
+      const raw = (req.params as { id: string | string[] }).id;
+      const id = Array.isArray(raw) ? raw.join("/") : raw;
+      const item = await service.getCatalogItem({ id });
+      if (!item) return void res.status(404).json({ error: `No catalog item with id "${id}"` });
       res.json(item);
     } catch (e) {
       next(e);

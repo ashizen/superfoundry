@@ -27,7 +27,7 @@ describe("REST", () => {
   });
 
   it("gets an item and 404s on unknown", async () => {
-    expect((await fetch(`${base}/v1/catalog/items/raspberrypi-rp2040`)).status).toBe(200);
+    expect((await fetch(`${base}/v1/catalog/items/raspberrypi/rp2040`)).status).toBe(200);
     expect((await fetch(`${base}/v1/catalog/items/nope`)).status).toBe(404);
   });
 
@@ -77,7 +77,7 @@ describe("MCP over HTTP", () => {
     expect((est.structuredContent as { kind: string }).kind).toBe("estimate");
 
     const search = await client.callTool({ name: "search_catalog", arguments: { text: "bluetooth", kind: "module" } });
-    expect(JSON.stringify(search.structuredContent)).toContain("raytac-mdbt50q-1mv2");
+    expect(JSON.stringify(search.structuredContent)).toContain("raytac/mdbt50q-1mv2");
 
     const missing = await client.callTool({ name: "get_catalog_item", arguments: { id: "nope" } });
     expect(missing.isError).toBe(true);

@@ -4,7 +4,7 @@ import type { CatalogSource } from "./source.js";
 
 export * from "./types.js";
 export type { CatalogSource } from "./source.js";
-export { createMemoryCatalog, toSummary } from "./memory-source.js";
+export { createMemoryCatalog, toSummary, isCertifiedFor, certifiedRegions, REGION_SCHEME } from "./memory-source.js";
 export { FIXTURE_ITEMS } from "./fixture-data.js";
 
 /**

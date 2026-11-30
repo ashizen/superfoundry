@@ -7,7 +7,7 @@ import { BoardEstimateInput } from "../estimate/schema.js";
 
 export const SERVER_INSTRUCTIONS = `Foundry Gateway helps you plan small hardware builds: pick chips and pre-certified radio modules, and estimate what circuit boards cost and when they arrive.
 - Prefer pre-certified modules (FCC, ISED, CE) over bare radio chips: they save the user a certification bill.
-- A certification is only "certified" when its status is "verified". Present "unverified" ones as "claimed by the vendor, not yet verified".
+- An FCC or ISED certification is only "certified" when its status is "verified". Present "unverified" ones as "claimed by the vendor, not yet verified". CE "declared" is the maker's own declaration.
 - Board estimates are ranges with a confidence level, not quotes. Always say "estimate", show the low-high range and the slow-case (p90) date.
 - Ordering and firm quotes are not live yet. Do not tell the user an order was placed.`;
 
@@ -44,7 +44,7 @@ export function createMcpServer(service: GatewayService, version: string): McpSe
     {
       title: "Search chips and modules",
       description:
-        "Search the Foundry Catalog of chips, pre-certified modules and dev boards. Filter by kind, category, and by registry-verified certification for a market (US=FCC, CA=ISED, EU=CE). Free, no key.",
+        "Search the Foundry Catalog of chips, pre-certified modules and dev boards. Filter by kind, category, manufacturer, interfaces, radio, and by certification for a market (US: FCC registry-verified, CA: ISED registry-verified, EU: CE declared). Ids look like espressif/esp32-s3-wroom-1. Free, no key.",
       inputSchema: CatalogSearchInput.shape,
       annotations: { readOnlyHint: true, openWorldHint: false },
     },
@@ -53,7 +53,7 @@ export function createMcpServer(service: GatewayService, version: string): McpSe
         const page = await service.searchCatalog(args);
         const summary = page.items.length
           ? `${page.items.length} result(s)${page.nextCursor ? `, more with cursor "${page.nextCursor}"` : ""}: ${page.items.map((i) => `${i.id} (${i.name})`).join("; ")}`
-          : "No matching items. Try fewer filters; region and certified only match registry-verified certifications.";
+          : "No matching items. Try fewer filters; region and certified only match certifications that have been checked.";
         return ok(page, summary);
       } catch (e) {
         return fail(e);

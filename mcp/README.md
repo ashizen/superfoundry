@@ -11,12 +11,10 @@ Firm quotes, design checks and orders come later, once partner shops are signed.
 
 | MCP tool | REST | What it does |
 | --- | --- | --- |
-| `search_catalog` | `GET /v1/catalog/search` | Text search with filters: `kind`, `category`, `region` (US, CA, EU), `certified`, `limit`, `cursor` |
+| `search_catalog` | `GET /v1/catalog/search` | Text search with filters: `kind`, `category`, `manufacturer`, `interfaces`, `radio`, `region` (US, CA, EU), `certified`, `limit`, `cursor` |
 | `get_catalog_item` | `GET /v1/catalog/items/{id}` | Full record for one item |
 | `estimate_board_cost` | `POST /v1/estimates/board` | PCB, stencil and PCBA cost and delivery estimate |
 | `gateway_info` | `GET /v1/info` | What is live, what is coming, how payment and approval will work |
-
-`region` and `certified` only match certifications whose status is `verified`, meaning the ID was checked against the FCC or ISED registry. Vendor claims that nobody has checked yet come back as `unverified`, with a plain-language `note` telling the agent not to call the part certified.
 
 ## Discovery
 
@@ -63,12 +61,14 @@ src/
 
 ## Catalog source
 
-The server reads the catalog through the `CatalogSource` interface (`search`, `get`). Until the `/catalog` read library lands it uses a small fixture of 8 items in `src/catalog/fixture-data.ts`. All fixture certification IDs are hand-copied vendor values marked `unverified`, so `certified: true` returns nothing until real, registry-checked data is plugged in. To switch:
+The server reads the catalog through the `CatalogSource` interface (`search`, `get`). Its types match the `/catalog` read library, and that library's `createCatalog()` drops in without an adapter (checked locally against its branch). Until `/catalog` is merged, the server uses an 8-item fixture in `src/catalog/fixture-data.ts`. All fixture certification IDs are hand-copied vendor values marked `unverified`. To switch:
 
 ```ts
-import { createCatalog } from "../../catalog/src/index.js";
+import { createCatalog } from "@superfoundry/catalog";
 const { service } = createGateway({ catalog: createCatalog() });
 ```
+
+Ids look like `espressif/esp32-s3-wroom-1`; the REST route takes the slash as part of the path. Certification rules follow the catalog: US and CA count as certified only when the FCC or ISED ID is `verified` against the registry, EU counts when a CE declaration is on file (`declared`). Passing `region` alone means "certified for that region". Each certification comes back with a plain-language `note` so agents don't call an unverified part certified.
 
 ## The estimate model
 

@@ -1,22 +1,25 @@
-import type { CatalogItem, CatalogItemSummary, CatalogSource, Certification } from "../catalog/index.js";
+import type { CatalogItem, CatalogSource, Certification } from "../catalog/index.js";
 import { estimateBoard, type BoardEstimate } from "../estimate/board.js";
 import { PLANNED_RAILS } from "../payments/stubs.js";
 import type { GatewayConfig } from "./config.js";
 import { CatalogGetInput, CatalogSearchInput } from "./schemas.js";
 
-export type PresentedCertification = Certification & { note: string };
+type CertLike = Pick<Certification, "scheme" | "id" | "status"> & Partial<Certification>;
+export type PresentedCertification<C extends CertLike = Certification> = C & { note: string };
 
-function presentCert(c: Certification): PresentedCertification {
+function presentCert<C extends CertLike>(c: C): PresentedCertification<C> {
   const note =
     c.status === "verified"
       ? `Verified against the ${c.scheme} registry${c.verifiedAt ? ` on ${c.verifiedAt}` : ""}.`
       : c.status === "mismatch"
-        ? "The registry disagrees with the vendor's claim. Do not treat this item as certified."
-        : "Claimed by the vendor, not yet verified against the registry. Do not call it certified.";
+        ? "The registry did not confirm the vendor's claim. Do not treat this item as certified."
+        : c.status === "declared"
+          ? "CE self-declaration by the maker (the EU has no central registry). Declaration of Conformity on file."
+          : "Claimed by the vendor, not yet verified against the registry. Do not call it certified.";
   return { ...c, note };
 }
 
-function present<T extends CatalogItemSummary>(item: T): T & { certifications: PresentedCertification[] } {
+function present<T extends { certifications: CertLike[] }>(item: T): T & { certifications: PresentedCertification<T["certifications"][number]>[] } {
   return { ...item, certifications: item.certifications.map(presentCert) };
 }
 
@@ -33,6 +36,8 @@ export class GatewayService {
 
   async searchCatalog(raw: unknown) {
     const q = CatalogSearchInput.parse(raw);
+    // A region on its own means "certified for that region".
+    if (q.region && q.certified === undefined) q.certified = true;
     const page = await this.deps.catalog.search(q);
     return { ...page, items: page.items.map(present) };
   }

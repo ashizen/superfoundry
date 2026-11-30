@@ -19,17 +19,18 @@ const certification = {
   type: "object",
   required: ["scheme", "id", "status", "note"],
   properties: {
-    scheme: { type: "string", enum: ["FCC", "ISED", "CE", "UKCA", "MIC", "OTHER"] },
+    scheme: { type: "string", enum: ["FCC", "ISED", "CE"] },
     id: { type: "string" },
     status: {
       type: "string",
-      enum: ["verified", "unverified", "mismatch"],
-      description: "Only 'verified' means the ID was checked against the FCC or ISED registry.",
+      enum: ["verified", "unverified", "mismatch", "declared"],
+      description: "FCC/ISED: only 'verified' means the ID was checked against the registry. CE: 'declared' means a maker's Declaration of Conformity is on file.",
     },
     holder: { type: "string" },
-    conditions: { type: "string", description: "Modular approval limits, such as antenna type" },
+    conditions: { type: "array", items: { type: "string" }, description: "Modular approval limits, such as antenna type" },
+    approvalType: { type: "string", enum: ["full-modular", "limited-modular", "end-product", "unknown"] },
     url: { type: "string" },
-    source: { type: "string" },
+    claimSource: { type: "object", properties: { url: { type: "string" }, title: { type: "string" }, retrievedAt: { type: "string" } } },
     verifiedAt: { type: "string", format: "date" },
     note: { type: "string", description: "Plain-language status for showing to a person" },
   },
@@ -39,8 +40,10 @@ const summary = {
   type: "object",
   required: ["id", "kind", "mpn", "manufacturer", "name", "category", "description", "certifications"],
   properties: {
-    id: { type: "string" },
+    id: { type: "string", example: "espressif/esp32-s3-wroom-1" },
     kind: { type: "string", enum: ["chip", "module", "board"] },
+    interfaces: { type: "array", items: { type: "string" } },
+    certifiedRegions: { type: "array", items: { type: "string", enum: ["US", "CA", "EU"] } },
     mpn: { type: "string" },
     manufacturer: { type: "string" },
     name: { type: "string" },
@@ -84,8 +87,8 @@ export function buildOpenApi(config: GatewayConfig) {
                 "application/json": {
                   schema: {
                     type: "object",
-                    required: ["items"],
-                    properties: { items: { type: "array", items: summary }, nextCursor: { type: "string" } },
+                    required: ["items", "total"],
+                    properties: { items: { type: "array", items: summary }, total: { type: "integer" }, nextCursor: { type: "string" } },
                   },
                 },
               },
@@ -95,10 +98,19 @@ export function buildOpenApi(config: GatewayConfig) {
         },
       },
       "/v1/catalog/items/{id}": {
+        // Ids contain a slash (manufacturer/part); it is sent unescaped as part of the path.
         get: {
           operationId: "getCatalogItem",
           summary: "Get one catalog item",
-          parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }],
+          parameters: [
+            {
+              name: "id",
+              in: "path",
+              required: true,
+              description: "Catalog id such as espressif/esp32-s3-wroom-1 (the slash is part of the path), or an exact MPN",
+              schema: { type: "string" },
+            },
+          ],
           responses: {
             "200": {
               description: "The item",

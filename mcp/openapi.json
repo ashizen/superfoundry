@@ -43,17 +43,50 @@
             "name": "category",
             "in": "query",
             "required": false,
-            "description": "Category prefix, e.g. 'radio-module' or 'power/charger'",
+            "description": "Exact category, e.g. 'wifi-ble-module' or 'mcu'",
             "schema": {
               "type": "string",
               "maxLength": 80
             }
           },
           {
+            "name": "manufacturer",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          {
+            "name": "interfaces",
+            "in": "query",
+            "required": false,
+            "description": "Item must expose all of these, e.g. ['I2C', 'SPI']",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "maxItems": 10
+            }
+          },
+          {
+            "name": "radio",
+            "in": "query",
+            "required": false,
+            "description": "Radio prefix, e.g. 'wifi', 'ble', '802.15.4'",
+            "schema": {
+              "type": "string",
+              "maxLength": 20
+            }
+          },
+          {
             "name": "region",
             "in": "query",
             "required": false,
-            "description": "Only items with a registry-verified radio certification for this market (FCC, ISED or CE)",
+            "description": "Only items certified for this market: US and CA need an FCC or ISED ID verified against the registry; EU needs a CE declaration on file",
             "schema": {
               "type": "string",
               "enum": [
@@ -67,7 +100,7 @@
             "name": "certified",
             "in": "query",
             "required": false,
-            "description": "Only items with at least one registry-verified certification",
+            "description": "true: only certified items (for region if given). false: only items with none. Defaults to true when region is set.",
             "schema": {
               "type": "boolean"
             }
@@ -102,7 +135,8 @@
                 "schema": {
                   "type": "object",
                   "required": [
-                    "items"
+                    "items",
+                    "total"
                   ],
                   "properties": {
                     "items": {
@@ -121,7 +155,8 @@
                         ],
                         "properties": {
                           "id": {
-                            "type": "string"
+                            "type": "string",
+                            "example": "espressif/esp32-s3-wroom-1"
                           },
                           "kind": {
                             "type": "string",
@@ -130,6 +165,23 @@
                               "module",
                               "board"
                             ]
+                          },
+                          "interfaces": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "certifiedRegions": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "US",
+                                "CA",
+                                "EU"
+                              ]
+                            }
                           },
                           "mpn": {
                             "type": "string"
@@ -162,10 +214,7 @@
                                   "enum": [
                                     "FCC",
                                     "ISED",
-                                    "CE",
-                                    "UKCA",
-                                    "MIC",
-                                    "OTHER"
+                                    "CE"
                                   ]
                                 },
                                 "id": {
@@ -176,22 +225,46 @@
                                   "enum": [
                                     "verified",
                                     "unverified",
-                                    "mismatch"
+                                    "mismatch",
+                                    "declared"
                                   ],
-                                  "description": "Only 'verified' means the ID was checked against the FCC or ISED registry."
+                                  "description": "FCC/ISED: only 'verified' means the ID was checked against the registry. CE: 'declared' means a maker's Declaration of Conformity is on file."
                                 },
                                 "holder": {
                                   "type": "string"
                                 },
                                 "conditions": {
-                                  "type": "string",
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
                                   "description": "Modular approval limits, such as antenna type"
+                                },
+                                "approvalType": {
+                                  "type": "string",
+                                  "enum": [
+                                    "full-modular",
+                                    "limited-modular",
+                                    "end-product",
+                                    "unknown"
+                                  ]
                                 },
                                 "url": {
                                   "type": "string"
                                 },
-                                "source": {
-                                  "type": "string"
+                                "claimSource": {
+                                  "type": "object",
+                                  "properties": {
+                                    "url": {
+                                      "type": "string"
+                                    },
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "retrievedAt": {
+                                      "type": "string"
+                                    }
+                                  }
                                 },
                                 "verifiedAt": {
                                   "type": "string",
@@ -206,6 +279,9 @@
                           }
                         }
                       }
+                    },
+                    "total": {
+                      "type": "integer"
                     },
                     "nextCursor": {
                       "type": "string"
@@ -230,6 +306,7 @@
             "name": "id",
             "in": "path",
             "required": true,
+            "description": "Catalog id such as espressif/esp32-s3-wroom-1 (the slash is part of the path), or an exact MPN",
             "schema": {
               "type": "string"
             }
@@ -256,7 +333,8 @@
                       ],
                       "properties": {
                         "id": {
-                          "type": "string"
+                          "type": "string",
+                          "example": "espressif/esp32-s3-wroom-1"
                         },
                         "kind": {
                           "type": "string",
@@ -265,6 +343,23 @@
                             "module",
                             "board"
                           ]
+                        },
+                        "interfaces": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "certifiedRegions": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "US",
+                              "CA",
+                              "EU"
+                            ]
+                          }
                         },
                         "mpn": {
                           "type": "string"
@@ -297,10 +392,7 @@
                                 "enum": [
                                   "FCC",
                                   "ISED",
-                                  "CE",
-                                  "UKCA",
-                                  "MIC",
-                                  "OTHER"
+                                  "CE"
                                 ]
                               },
                               "id": {
@@ -311,22 +403,46 @@
                                 "enum": [
                                   "verified",
                                   "unverified",
-                                  "mismatch"
+                                  "mismatch",
+                                  "declared"
                                 ],
-                                "description": "Only 'verified' means the ID was checked against the FCC or ISED registry."
+                                "description": "FCC/ISED: only 'verified' means the ID was checked against the registry. CE: 'declared' means a maker's Declaration of Conformity is on file."
                               },
                               "holder": {
                                 "type": "string"
                               },
                               "conditions": {
-                                "type": "string",
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
                                 "description": "Modular approval limits, such as antenna type"
+                              },
+                              "approvalType": {
+                                "type": "string",
+                                "enum": [
+                                  "full-modular",
+                                  "limited-modular",
+                                  "end-product",
+                                  "unknown"
+                                ]
                               },
                               "url": {
                                 "type": "string"
                               },
-                              "source": {
-                                "type": "string"
+                              "claimSource": {
+                                "type": "object",
+                                "properties": {
+                                  "url": {
+                                    "type": "string"
+                                  },
+                                  "title": {
+                                    "type": "string"
+                                  },
+                                  "retrievedAt": {
+                                    "type": "string"
+                                  }
+                                }
                               },
                               "verifiedAt": {
                                 "type": "string",
