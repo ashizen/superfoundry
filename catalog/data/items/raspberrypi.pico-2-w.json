@@ -118,7 +118,7 @@
     {
       "title": "CYW43xx Wi-Fi/BT driver used by the Pico SDK",
       "url": "https://github.com/georgerobotics/cyw43-driver",
-      "license": "LicenseRef-cyw43-driver",
+      "license": "MIT",
       "kind": "driver"
     }
   ],

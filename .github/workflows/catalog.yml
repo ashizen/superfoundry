@@ -32,7 +32,7 @@ jobs:
       - run: npm run validate
       - run: npm test
 
-  # Registry and link checks hit public government and vendor sites, slowly.
+  # Link checks hit public vendor sites and the GitHub API, slowly.
   # They run weekly, on manual dispatch, or on a push whose message has [verify].
   verify:
     needs: test
@@ -47,8 +47,9 @@ jobs:
           cache: npm
           cache-dependency-path: catalog/package-lock.json
       - run: npm ci
-      - name: Check certifications against FCC and ISED registries
-        run: npm run verify:certs -- --write
+      # Certification checks are not run here: the FCC EAS site answers automated
+      # clients with HTTP 403 and ISED's robots.txt disallows the REL search.
+      # Certifications are verified by a person (npm run attest).
       - name: Check links and firmware licenses
         run: npm run verify:links
         env:

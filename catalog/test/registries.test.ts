@@ -51,3 +51,24 @@ test("parseSearchForm finds the certification field and hidden inputs", () => {
   assert.deepEqual(f.submit, ["_eventId_search", "Search"]);
   assert.equal(f.action, "https://sms-sgs.ic.gc.ca/equipmentSearch/searchRadioEquipments?execution=e1s1");
 });
+
+import { applyAttestation } from "../scripts/attest.js";
+import { createCatalog } from "../src/index.js";
+
+test("attestation marks one scheme verified with the person's name", () => {
+  const item = createCatalog().getSync("raspberrypi/pico-w")!;
+  const out = applyAttestation(item, { item: item.id, scheme: "FCC", holder: "Raspberry Pi Ltd" }, "ashizen", new Date("2026-12-01T10:00:00Z"));
+  const fcc = out.certifications.find((c) => c.scheme === "FCC")!;
+  assert.equal(fcc.status, "verified");
+  assert.equal(fcc.verifiedAt, "2026-12-01T10:00:00.000Z");
+  assert.match(fcc.verification!.method, /ashizen/);
+  assert.equal(out.certifications.find((c) => c.scheme === "ISED")!.status, "unverified");
+  assert.equal(out.reviewedBy, "ashizen");
+});
+
+test("attestation refuses 'verified' without the registry holder, and records mismatches", () => {
+  const item = createCatalog().getSync("raspberrypi/pico-w")!;
+  assert.throws(() => applyAttestation(item, { item: item.id, scheme: "ISED" }, "ashizen"));
+  const out = applyAttestation(item, { item: item.id, scheme: "ISED", mismatch: "No record for 20953-PICOW" }, "ashizen");
+  assert.equal(out.certifications.find((c) => c.scheme === "ISED")!.status, "mismatch");
+});

@@ -28,7 +28,8 @@
     "validate": "tsx scripts/validate.ts",
     "verify:certs": "tsx scripts/verify-certs.ts",
     "verify:links": "tsx scripts/verify-links.ts",
-    "ingest:fcc": "tsx scripts/ingest-fcc.ts"
+    "ingest:fcc": "tsx scripts/ingest-fcc.ts",
+    "attest": "tsx scripts/attest.ts"
   },
   "devDependencies": {
     "@types/node": "^22.20.7",

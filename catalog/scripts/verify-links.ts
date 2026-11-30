@@ -21,6 +21,8 @@ interface LinkRow {
   usedBy: string[];
   status: number | string;
   ok: boolean;
+  /** The site refused our checker (robots.txt or 401/403/429): not evidence the link is dead. */
+  blocked?: boolean;
   github?: { license?: string | null; archived?: boolean; pushedAt?: string; declaredLicense?: string; licenseMatches?: boolean };
 }
 
@@ -67,7 +69,9 @@ async function main() {
       row.status = gh.status;
       row.ok = gh.status === 200;
       if ("license" in gh) {
-        const licenseMatches = declaredLicense ? declaredLicense === gh.license || (gh.license === "NOASSERTION" && declaredLicense.startsWith("LicenseRef-")) : undefined;
+        // NOASSERTION / null = GitHub could not classify the license file: unknown, not a mismatch.
+        const known = gh.license && gh.license !== "NOASSERTION";
+        const licenseMatches = declaredLicense && known ? declaredLicense === gh.license : undefined;
         row.github = { license: gh.license, archived: gh.archived, pushedAt: gh.pushedAt, declaredLicense, licenseMatches };
       }
     } else {
@@ -78,21 +82,23 @@ async function main() {
         row.ok = res.status < 400;
         await res.body?.cancel();
       } catch (e) {
-        row.status = e instanceof BlockedError ? `blocked: ${e.message}` : `error: ${(e as Error).message}`;
+        row.blocked = e instanceof BlockedError;
+        row.status = row.blocked ? `blocked: ${e instanceof Error ? e.message : e}` : `error: ${(e as Error).message}`;
       }
     }
     const flagNote = row.github?.licenseMatches === false ? `  license ${row.github.declaredLicense} != ${row.github.license}` : "";
-    console.log(`${row.ok ? "ok  " : "FAIL"} ${String(row.status).padEnd(4)} ${url}${flagNote}`);
+    console.log(`${row.ok ? "ok  " : row.blocked ? "SKIP" : "FAIL"} ${String(row.status).padEnd(4)} ${url}${flagNote}`);
     rows.push(row);
   }
   mkdirSync(reportDir, { recursive: true });
-  const failed = rows.filter((r) => !r.ok);
+  const failed = rows.filter((r) => !r.ok && !r.blocked);
+  const blocked = rows.filter((r) => r.blocked);
   const licenseMismatch = rows.filter((r) => r.github?.licenseMatches === false);
   writeFileSync(
     join(reportDir, "verify-links.json"),
-    JSON.stringify({ ranAt: new Date().toISOString(), total: rows.length, failed: failed.length, licenseMismatch: licenseMismatch.length, rows }, null, 2) + "\n",
+    JSON.stringify({ ranAt: new Date().toISOString(), total: rows.length, failed: failed.length, blocked: blocked.length, licenseMismatch: licenseMismatch.length, rows }, null, 2) + "\n",
   );
-  console.log(`\n${rows.length} links, ${failed.length} failed, ${licenseMismatch.length} license mismatches.`);
+  console.log(`\n${rows.length} links, ${failed.length} failed, ${blocked.length} not checked (site refuses automated checks), ${licenseMismatch.length} license mismatches.`);
 }
 
 main().catch((e) => {

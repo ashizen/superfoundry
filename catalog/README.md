@@ -12,7 +12,8 @@ catalog/
   schema/catalog-item.schema.json   JSON Schema (draft 2020-12) for a record
   src/                        TypeScript read library (no runtime dependencies)
   scripts/validate.ts         schema + cross-reference checks
-  scripts/verify-certs.ts     FCC / ISED registry checks
+  scripts/attest.ts           record a person's manual FCC / ISED registry check
+  scripts/verify-certs.ts     automated FCC / ISED lookups (only where the registry permits)
   scripts/verify-links.ts     URL checks + GitHub firmware license check
   scripts/ingest-fcc.ts       list a maker's FCC grants as review candidates
   test/                       node:test suites
@@ -67,13 +68,21 @@ Never: getting around logins, CAPTCHAs, IP blocks, rate limits or paywalls; reho
 npm ci
 npm run validate                 # schema + references + id rules
 npm test
-npm run verify:certs             # registry check, report only -> reports/verify-certs.json
-npm run verify:certs -- --write  # also update records (verified / mismatch)
+npm run attest -- checklist      # markdown list of claims still to look up by hand
+npm run attest -- record --by <login> --item <id> --scheme FCC --holder "<as shown>"
+npm run attest -- record --by <login> --from attestations.json
+npm run verify:certs             # automated lookup attempt, report only
 npm run verify:links             # -> reports/verify-links.json
 npm run ingest:fcc -- 2AC7Z XPY  # FCC grants per grantee code -> reports/fcc-candidates-*.json
 ```
 
-The `catalog` GitHub workflow runs validation and tests on every change. Registry and link checks run weekly, on manual dispatch, and on a push whose commit message contains `[verify]`. Their reports and updated records are uploaded as the `catalog-verification` artifact for review; nothing is committed automatically.
+The `catalog` GitHub workflow runs validation and tests on every change. Link checks run weekly, on manual dispatch, and on a push whose commit message contains `[verify]`; the report is uploaded as the `catalog-verification` artifact and nothing is committed automatically. Links a site refuses to let a bot check are reported as "not checked", not as broken.
+
+### How certifications get verified
+
+The first automated run (30 Nov 2026) showed that neither registry allows automated checks: the FCC EAS site answers automated clients with HTTP 403, and ISED's robots.txt disallows the REL search path. Neither publishes a bulk file of grants (data.gov carries FCC grantee registrations only). The scripts stopped as designed and changed nothing.
+
+So verification is done by a person: `npm run attest -- checklist` lists each unverified claim with the grantee and product codes to type into the official search page, and `npm run attest -- record` stores the result under that person's GitHub login, with the holder name exactly as the registry shows it. `verify-certs` stays available for a registry that later offers an API or bulk data, or permits automated lookups.
 
 ## Seed data status
 
@@ -83,4 +92,4 @@ The 31 seed records (Espressif, Nordic, u-blox, Raytac, Murata, Infineon, Raspbe
 
 1. Add `data/items/<maker>.<part>.json` with `"$schema": "../../schema/catalog-item.schema.json"`.
 2. Add certifications as `unverified`, with `claimSource` pointing at the vendor page that states them.
-3. Run `npm run validate && npm test`, then push with `[verify]` in the commit message (or wait for the weekly run) and copy the verified results back from the artifact after reviewing them.
+3. Run `npm run validate && npm test`, look the IDs up in the registries, and record them with `npm run attest -- record`.
