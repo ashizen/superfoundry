@@ -31,7 +31,7 @@ The HTTP server also serves:
 
 ```bash
 cd mcp
-npm install
+npm install   # also installs and builds ../catalog
 npm test
 npm run build
 
@@ -44,7 +44,7 @@ node dist/bin/stdio.js
 
 Claude Code: `claude mcp add --transport http foundry https://gateway.example.com/mcp`, or for stdio `claude mcp add foundry -- node /path/to/mcp/dist/bin/stdio.js`.
 
-Environment variables: `PORT` (default 8787) and `FOUNDRY_PUBLIC_URL` (used in links, the OpenAPI `servers` entry and the manifests). Regenerate the committed spec with `npm run openapi`.
+Environment variables: `PORT` (default 8787), `FOUNDRY_PUBLIC_URL` (used in links, the OpenAPI `servers` entry and the manifests), and `FOUNDRY_CATALOG=fixture` to serve the small built-in fixture instead of the real catalog. Regenerate the committed spec with `npm run openapi`.
 
 ## Layout
 
@@ -61,11 +61,10 @@ src/
 
 ## Catalog source
 
-The server reads the catalog through the `CatalogSource` interface (`search`, `get`). Its types match the `/catalog` read library, and that library's `createCatalog()` drops in without an adapter (checked locally against its branch). Until `/catalog` is merged, the server uses an 8-item fixture in `src/catalog/fixture-data.ts`. All fixture certification IDs are hand-copied vendor values marked `unverified`. To switch:
+The server reads the Foundry Catalog in `/catalog` (the `@superfoundry/catalog` package, linked with `file:../catalog`) through the `CatalogSource` interface (`search`, `get`). `npm install` in `mcp/` also installs and builds the catalog. Set `FOUNDRY_CATALOG=fixture` to use the small fixture in `src/catalog/fixture-data.ts` instead. Tests run on the fixture by default so their expectations stay fixed; `test/real-catalog.test.ts` covers the real catalog. To pass a different source:
 
 ```ts
-import { createCatalog } from "@superfoundry/catalog";
-const { service } = createGateway({ catalog: createCatalog() });
+const { service } = createGateway({ catalog: myCatalogSource });
 ```
 
 Ids look like `espressif/esp32-s3-wroom-1`; the REST route takes the slash as part of the path. Certification rules follow the catalog: US and CA count as certified only when the FCC or ISED ID is `verified` against the registry, EU counts when a CE declaration is on file (`declared`). Passing `region` alone means "certified for that region". Each certification comes back with a plain-language `note` so agents don't call an unverified part certified.
