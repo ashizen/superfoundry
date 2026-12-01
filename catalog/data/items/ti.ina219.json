@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "ti/ina219",
+  "kind": "chip",
+  "mpn": "INA219",
+  "manufacturer": "Texas Instruments",
+  "name": "INA219 current and power monitor",
+  "category": "sensor-power-monitor",
+  "description": "Bidirectional high-side current, voltage and power monitor on I2C, up to 26 V bus.",
+  "lifecycle": "active",
+  "tags": [
+    "sensor",
+    "power",
+    "current"
+  ],
+  "interfaces": [
+    "I2C"
+  ],
+  "specs": {
+    "busV": {
+      "min": 0,
+      "max": 26
+    },
+    "supplyV": {
+      "min": 3.0,
+      "max": 5.5
+    }
+  },
+  "antenna": {
+    "type": "none"
+  },
+  "certifications": [],
+  "footprint": {
+    "package": "SOT-23-8 or SOIC-8"
+  },
+  "datasheetUrl": "https://www.ti.com/lit/ds/symlink/ina219.pdf",
+  "productUrl": "https://www.ti.com/product/INA219",
+  "referenceDesigns": [],
+  "firmware": [
+    {
+      "title": "Zephyr RTOS",
+      "url": "https://github.com/zephyrproject-rtos/zephyr",
+      "license": "Apache-2.0",
+      "kind": "rtos"
+    }
+  ],
+  "pairings": [],
+  "sources": [
+    {
+      "url": "https://www.ti.com/product/INA219",
+      "title": "INA219 current and power monitor product page"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

@@ -1,0 +1,170 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "raspberrypi/pico-w",
+  "kind": "board",
+  "mpn": "SC0918",
+  "manufacturer": "Raspberry Pi",
+  "name": "Raspberry Pi Pico W",
+  "category": "wifi-ble-board",
+  "description": "RP2040 board with an Infineon CYW43439 radio (Wi-Fi 4, Bluetooth 5.2), onboard antenna and 2 MB flash. Castellated edges let it be soldered down as a certified module.",
+  "lifecycle": "active",
+  "tags": [
+    "wifi",
+    "ble",
+    "pico",
+    "castellated",
+    "pre-certified"
+  ],
+  "chip": "raspberrypi/rp2040",
+  "interfaces": [
+    "SPI",
+    "I2C",
+    "UART",
+    "USB",
+    "PIO",
+    "ADC",
+    "PWM",
+    "GPIO"
+  ],
+  "specs": {
+    "core": "2x Arm Cortex-M0+ @ 133 MHz",
+    "radios": [
+      "wifi-2.4-n",
+      "ble-5"
+    ],
+    "flashMB": 2,
+    "ramKB": 264,
+    "supplyV": {
+      "min": 1.8,
+      "max": 5.5
+    },
+    "dimensionsMm": {
+      "w": 21,
+      "l": 51
+    }
+  },
+  "antenna": {
+    "type": "pcb-trace",
+    "notes": "Onboard antenna licensed from ABRACON; keep-out rules in the Pico W datasheet."
+  },
+  "certifications": [
+    {
+      "scheme": "FCC",
+      "id": "2ABCB-PICOW",
+      "holder": "Raspberry Pi Ltd",
+      "granteeCode": "2ABCB",
+      "status": "unverified",
+      "approvalType": "unknown",
+      "conditions": [
+        "Raspberry Pi documents using Pico W as a module soldered onto a host board by its castellated edge; keep the antenna end clear of metal and ground planes per the datasheet.",
+        "Host product label must reference the board's FCC ID and IC number.",
+        "The finished product still needs its own unintentional-emitter compliance."
+      ],
+      "claimSource": {
+        "url": "https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf",
+        "title": "Pico W datasheet"
+      }
+    },
+    {
+      "scheme": "ISED",
+      "id": "20953-PICOW",
+      "holder": "Raspberry Pi Ltd",
+      "granteeCode": "20953",
+      "status": "unverified",
+      "approvalType": "unknown",
+      "conditions": [
+        "Raspberry Pi documents using Pico W as a module soldered onto a host board by its castellated edge; keep the antenna end clear of metal and ground planes per the datasheet.",
+        "Host product label must reference the board's FCC ID and IC number.",
+        "The finished product still needs its own unintentional-emitter compliance."
+      ],
+      "claimSource": {
+        "url": "https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf",
+        "title": "Pico W datasheet"
+      }
+    }
+  ],
+  "footprint": {
+    "package": "21 x 51 mm board with castellated edge, 40 pins + 3 debug pins",
+    "pinCount": 43
+  },
+  "datasheetUrl": "https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf",
+  "productUrl": "https://www.raspberrypi.com/products/raspberry-pi-pico/",
+  "referenceDesigns": [
+    {
+      "title": "Pico W datasheet (schematic and module-use guidance)",
+      "url": "https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf"
+    }
+  ],
+  "firmware": [
+    {
+      "title": "Raspberry Pi Pico SDK",
+      "url": "https://github.com/raspberrypi/pico-sdk",
+      "license": "BSD-3-Clause",
+      "kind": "sdk"
+    },
+    {
+      "title": "Pico SDK examples",
+      "url": "https://github.com/raspberrypi/pico-examples",
+      "license": "BSD-3-Clause",
+      "kind": "example"
+    },
+    {
+      "title": "MicroPython",
+      "url": "https://github.com/micropython/micropython",
+      "license": "MIT",
+      "kind": "framework"
+    },
+    {
+      "title": "CircuitPython",
+      "url": "https://github.com/adafruit/circuitpython",
+      "license": "MIT",
+      "kind": "framework"
+    },
+    {
+      "title": "Arduino-Pico core",
+      "url": "https://github.com/earlephilhower/arduino-pico",
+      "license": "LGPL-2.1",
+      "kind": "framework"
+    },
+    {
+      "title": "CYW43xx Wi-Fi/BT driver used by the Pico SDK",
+      "url": "https://github.com/georgerobotics/cyw43-driver",
+      "license": "MIT",
+      "kind": "driver"
+    }
+  ],
+  "pairings": [
+    {
+      "id": "raspberrypi/rp2040",
+      "note": "MCU on the board.",
+      "relation": "contains",
+      "evidence": "vendor-reference"
+    },
+    {
+      "id": "infineon/cyw43439",
+      "note": "Radio on the board.",
+      "relation": "contains",
+      "evidence": "vendor-reference"
+    },
+    {
+      "id": "bosch/bme280",
+      "note": "Environmental sensor on I2C; MicroPython and CircuitPython have drivers.",
+      "relation": "sensor",
+      "evidence": "official-driver"
+    },
+    {
+      "id": "microchip/mcp73831",
+      "note": "Li-ion charger feeding VSYS for battery builds.",
+      "relation": "power",
+      "evidence": "untested"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://datasheets.raspberrypi.com/picow/pico-w-datasheet.pdf",
+      "title": "Pico W datasheet"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

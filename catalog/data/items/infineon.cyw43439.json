@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "infineon/cyw43439",
+  "kind": "chip",
+  "mpn": "CYW43439",
+  "manufacturer": "Infineon",
+  "name": "AIROC CYW43439 Wi-Fi and Bluetooth chip",
+  "category": "wifi-bt-radio-chip",
+  "description": "Single-band Wi-Fi 4 and Bluetooth 5.2 combo radio chip. The radio on Raspberry Pi Pico W and Pico 2 W.",
+  "lifecycle": "active",
+  "tags": [
+    "wifi",
+    "bluetooth",
+    "radio-only"
+  ],
+  "interfaces": [
+    "SDIO",
+    "gSPI",
+    "UART"
+  ],
+  "specs": {
+    "radios": [
+      "wifi-2.4-n",
+      "bt-5.2"
+    ]
+  },
+  "antenna": {
+    "type": "none",
+    "notes": "Bare chip: use it through a certified board or module."
+  },
+  "certifications": [],
+  "productUrl": "https://www.infineon.com/cms/en/product/wireless-connectivity/airoc-wi-fi-plus-bluetooth-combos/wi-fi-4-802.11n/cyw43439/",
+  "referenceDesigns": [],
+  "firmware": [
+    {
+      "title": "CYW43xx Wi-Fi/BT driver used by the Pico SDK",
+      "url": "https://github.com/georgerobotics/cyw43-driver",
+      "license": "MIT",
+      "kind": "driver"
+    }
+  ],
+  "pairings": [
+    {
+      "id": "raspberrypi/pico-w",
+      "note": "Radio on the certified Pico W board.",
+      "relation": "contains",
+      "evidence": "vendor-reference"
+    },
+    {
+      "id": "raspberrypi/pico-2-w",
+      "note": "Radio on the certified Pico 2 W board.",
+      "relation": "contains",
+      "evidence": "vendor-reference"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.infineon.com/cms/en/product/wireless-connectivity/airoc-wi-fi-plus-bluetooth-combos/wi-fi-4-802.11n/cyw43439/",
+      "title": "Infineon CYW43439 page"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

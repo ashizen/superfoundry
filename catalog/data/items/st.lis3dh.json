@@ -1,0 +1,52 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "st/lis3dh",
+  "kind": "chip",
+  "mpn": "LIS3DH",
+  "manufacturer": "STMicroelectronics",
+  "name": "LIS3DH 3-axis accelerometer",
+  "category": "sensor-accelerometer",
+  "description": "Ultra-low-power 3-axis accelerometer with motion and free-fall interrupts, ideal for wake-on-motion battery devices.",
+  "lifecycle": "active",
+  "tags": [
+    "sensor",
+    "accelerometer",
+    "low-power"
+  ],
+  "interfaces": [
+    "I2C",
+    "SPI"
+  ],
+  "specs": {
+    "supplyV": {
+      "min": 1.71,
+      "max": 3.6
+    }
+  },
+  "antenna": {
+    "type": "none"
+  },
+  "certifications": [],
+  "footprint": {
+    "package": "LGA-16 3x3 mm"
+  },
+  "productUrl": "https://www.st.com/en/mems-and-sensors/lis3dh.html",
+  "referenceDesigns": [],
+  "firmware": [
+    {
+      "title": "Zephyr RTOS",
+      "url": "https://github.com/zephyrproject-rtos/zephyr",
+      "license": "Apache-2.0",
+      "kind": "rtos"
+    }
+  ],
+  "pairings": [],
+  "sources": [
+    {
+      "url": "https://www.st.com/en/mems-and-sensors/lis3dh.html",
+      "title": "LIS3DH 3-axis accelerometer product page"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

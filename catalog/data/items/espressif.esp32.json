@@ -1,0 +1,113 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "espressif/esp32",
+  "kind": "chip",
+  "mpn": "ESP32-D0WD-V3",
+  "manufacturer": "Espressif",
+  "name": "ESP32 SoC (classic)",
+  "category": "wifi-ble-soc",
+  "description": "The original dual-core ESP32 with 2.4 GHz Wi-Fi 4, Bluetooth Classic and Bluetooth LE 4.2. Mature, with the largest body of example code.",
+  "lifecycle": "active",
+  "tags": [
+    "wifi",
+    "bluetooth-classic",
+    "ble",
+    "mature"
+  ],
+  "interfaces": [
+    "SPI",
+    "I2C",
+    "I2S",
+    "UART",
+    "SDMMC",
+    "Ethernet-RMII",
+    "ADC",
+    "DAC",
+    "TWAI",
+    "GPIO"
+  ],
+  "specs": {
+    "core": "2x Xtensa LX6 @ 240 MHz",
+    "radios": [
+      "wifi-2.4-n",
+      "bt-classic",
+      "ble-4.2"
+    ],
+    "ramKB": 520,
+    "supplyV": {
+      "min": 3.0,
+      "max": 3.6
+    }
+  },
+  "antenna": {
+    "type": "none",
+    "notes": "Bare chip: needs an RF design and its own certification."
+  },
+  "certifications": [],
+  "footprint": {
+    "package": "QFN48 5x5 mm",
+    "pinCount": 48
+  },
+  "datasheetUrl": "https://www.espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf",
+  "productUrl": "https://www.espressif.com/en/products/socs/esp32",
+  "referenceDesigns": [],
+  "firmware": [
+    {
+      "title": "ESP-IDF (Espressif IoT Development Framework)",
+      "url": "https://github.com/espressif/esp-idf",
+      "license": "Apache-2.0",
+      "kind": "sdk"
+    },
+    {
+      "title": "Arduino core for ESP32",
+      "url": "https://github.com/espressif/arduino-esp32",
+      "license": "LGPL-2.1",
+      "kind": "framework"
+    },
+    {
+      "title": "MicroPython",
+      "url": "https://github.com/micropython/micropython",
+      "license": "MIT",
+      "kind": "framework"
+    },
+    {
+      "title": "Zephyr RTOS",
+      "url": "https://github.com/zephyrproject-rtos/zephyr",
+      "license": "Apache-2.0",
+      "kind": "rtos"
+    },
+    {
+      "title": "ESPHome",
+      "url": "https://github.com/esphome/esphome",
+      "kind": "application"
+    },
+    {
+      "title": "ESP32 camera driver",
+      "url": "https://github.com/espressif/esp32-camera",
+      "license": "Apache-2.0",
+      "kind": "driver"
+    }
+  ],
+  "pairings": [
+    {
+      "id": "espressif/esp32-wroom-32e",
+      "note": "Certified module built on this SoC.",
+      "relation": "contains",
+      "evidence": "vendor-reference"
+    },
+    {
+      "id": "u-blox/nina-w102",
+      "note": "u-blox module built on an ESP32 chip.",
+      "relation": "contains",
+      "evidence": "vendor-reference"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.espressif.com/en/products/socs/esp32",
+      "title": "Espressif ESP32 product page"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

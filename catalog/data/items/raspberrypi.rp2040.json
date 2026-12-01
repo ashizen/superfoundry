@@ -1,0 +1,105 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "raspberrypi/rp2040",
+  "kind": "chip",
+  "mpn": "RP2040",
+  "manufacturer": "Raspberry Pi",
+  "name": "RP2040 microcontroller",
+  "category": "mcu",
+  "description": "Dual-core Cortex-M0+ microcontroller with 264 KB SRAM, external QSPI flash and programmable I/O (PIO) state machines. Cheap and very well documented.",
+  "lifecycle": "active",
+  "tags": [
+    "mcu",
+    "pio",
+    "usb",
+    "low-cost"
+  ],
+  "interfaces": [
+    "SPI",
+    "QSPI",
+    "I2C",
+    "UART",
+    "USB",
+    "PIO",
+    "ADC",
+    "PWM",
+    "GPIO"
+  ],
+  "specs": {
+    "core": "2x Arm Cortex-M0+ @ 133 MHz",
+    "ramKB": 264,
+    "flashMB": 0
+  },
+  "antenna": {
+    "type": "none"
+  },
+  "certifications": [],
+  "footprint": {
+    "package": "QFN56 7x7 mm",
+    "pinCount": 56,
+    "kicadSymbol": "MCU_RaspberryPi:RP2040",
+    "kicadFootprint": "Package_DFN_QFN:QFN-56-1EP_7x7mm_P0.4mm_EP3.2x3.2mm"
+  },
+  "datasheetUrl": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf",
+  "productUrl": "https://www.raspberrypi.com/products/rp2040/",
+  "referenceDesigns": [
+    {
+      "title": "Hardware design with RP2040",
+      "url": "https://datasheets.raspberrypi.com/rp2040/hardware-design-with-rp2040.pdf"
+    }
+  ],
+  "firmware": [
+    {
+      "title": "Raspberry Pi Pico SDK",
+      "url": "https://github.com/raspberrypi/pico-sdk",
+      "license": "BSD-3-Clause",
+      "kind": "sdk"
+    },
+    {
+      "title": "Pico SDK examples",
+      "url": "https://github.com/raspberrypi/pico-examples",
+      "license": "BSD-3-Clause",
+      "kind": "example"
+    },
+    {
+      "title": "MicroPython",
+      "url": "https://github.com/micropython/micropython",
+      "license": "MIT",
+      "kind": "framework"
+    },
+    {
+      "title": "CircuitPython",
+      "url": "https://github.com/adafruit/circuitpython",
+      "license": "MIT",
+      "kind": "framework"
+    },
+    {
+      "title": "Arduino-Pico core",
+      "url": "https://github.com/earlephilhower/arduino-pico",
+      "license": "LGPL-2.1",
+      "kind": "framework"
+    },
+    {
+      "title": "Zephyr RTOS",
+      "url": "https://github.com/zephyrproject-rtos/zephyr",
+      "license": "Apache-2.0",
+      "kind": "rtos"
+    }
+  ],
+  "pairings": [
+    {
+      "id": "raspberrypi/pico-w",
+      "note": "Certified wireless board built on this chip.",
+      "relation": "contains",
+      "evidence": "vendor-reference"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://datasheets.raspberrypi.com/rp2040/rp2040-datasheet.pdf",
+      "title": "RP2040 datasheet"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

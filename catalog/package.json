@@ -1,0 +1,41 @@
+{
+  "name": "@superfoundry/catalog",
+  "version": "0.1.0",
+  "description": "Foundry Catalog: an agent-readable database of chips and pre-certified radio modules, with registry-checked certification data.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "main": "./dist/src/index.js",
+  "types": "./dist/src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./schema": "./schema/catalog-item.schema.json"
+  },
+  "files": [
+    "dist/src",
+    "data",
+    "schema"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --import tsx --test test/*.test.ts",
+    "validate": "tsx scripts/validate.ts",
+    "verify:certs": "tsx scripts/verify-certs.ts",
+    "verify:links": "tsx scripts/verify-links.ts",
+    "ingest:fcc": "tsx scripts/ingest-fcc.ts",
+    "attest": "tsx scripts/attest.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

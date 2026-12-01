@@ -1,0 +1,111 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "u-blox/nina-w102",
+  "kind": "module",
+  "mpn": "NINA-W102",
+  "manufacturer": "u-blox",
+  "name": "NINA-W102 Wi-Fi and Bluetooth module",
+  "category": "wifi-ble-module",
+  "description": "Pre-certified ESP32-based Wi-Fi 4 and Bluetooth module from u-blox with an internal PCB antenna, open CPU.",
+  "lifecycle": "active",
+  "tags": [
+    "wifi",
+    "bluetooth-classic",
+    "ble",
+    "pre-certified",
+    "open-cpu"
+  ],
+  "chip": "espressif/esp32",
+  "interfaces": [
+    "SPI",
+    "I2C",
+    "UART",
+    "RMII",
+    "ADC",
+    "GPIO"
+  ],
+  "specs": {
+    "core": "2x Xtensa LX6 @ 240 MHz",
+    "radios": [
+      "wifi-2.4-n",
+      "bt-classic",
+      "ble-4.2"
+    ],
+    "dimensionsMm": {
+      "w": 10,
+      "l": 14,
+      "h": 3.8
+    }
+  },
+  "antenna": {
+    "type": "pcb-trace",
+    "notes": "NINA-W101 is the variant with an antenna pin for an external antenna."
+  },
+  "certifications": [
+    {
+      "scheme": "FCC",
+      "id": "XPYNINAW10",
+      "holder": "u-blox AG",
+      "granteeCode": "XPY",
+      "status": "unverified",
+      "approvalType": "unknown",
+      "claimSource": {
+        "url": "https://www.u-blox.com/en/product/nina-w10-series-open-cpu",
+        "title": "u-blox NINA-W10 series page"
+      }
+    },
+    {
+      "scheme": "ISED",
+      "id": "8595A-NINAW10",
+      "holder": "u-blox AG",
+      "granteeCode": "8595A",
+      "status": "unverified",
+      "approvalType": "unknown",
+      "claimSource": {
+        "url": "https://www.u-blox.com/en/product/nina-w10-series-open-cpu",
+        "title": "u-blox NINA-W10 series page"
+      }
+    }
+  ],
+  "footprint": {
+    "package": "LGA module 10 x 14 mm"
+  },
+  "productUrl": "https://www.u-blox.com/en/product/nina-w10-series-open-cpu",
+  "referenceDesigns": [],
+  "firmware": [
+    {
+      "title": "ESP-IDF (Espressif IoT Development Framework)",
+      "url": "https://github.com/espressif/esp-idf",
+      "license": "Apache-2.0",
+      "kind": "sdk"
+    },
+    {
+      "title": "Arduino core for ESP32",
+      "url": "https://github.com/espressif/arduino-esp32",
+      "license": "LGPL-2.1",
+      "kind": "framework"
+    },
+    {
+      "title": "ubxlib (u-blox portable C library)",
+      "url": "https://github.com/u-blox/ubxlib",
+      "license": "Apache-2.0",
+      "kind": "driver"
+    }
+  ],
+  "pairings": [
+    {
+      "id": "espressif/esp32",
+      "note": "ESP32 chip inside the module.",
+      "relation": "contains",
+      "evidence": "vendor-reference"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.u-blox.com/en/product/nina-w10-series-open-cpu",
+      "title": "u-blox NINA-W10 series page"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

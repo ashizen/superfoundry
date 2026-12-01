@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "ti/tps63020",
+  "kind": "chip",
+  "mpn": "TPS63020",
+  "manufacturer": "Texas Instruments",
+  "name": "TPS63020 buck-boost converter",
+  "category": "power-buck-boost",
+  "description": "High-efficiency buck-boost converter that holds 3.3 V from a single Li-ion cell (or 2-3 AA cells) as the battery drains above and below the output.",
+  "lifecycle": "active",
+  "tags": [
+    "power",
+    "battery",
+    "3v3"
+  ],
+  "interfaces": [],
+  "specs": {
+    "vinV": {
+      "min": 1.8,
+      "max": 5.5
+    },
+    "switchCurrentA": 4
+  },
+  "antenna": {
+    "type": "none"
+  },
+  "certifications": [],
+  "footprint": {
+    "package": "VSON-14 3x4 mm"
+  },
+  "datasheetUrl": "https://www.ti.com/lit/ds/symlink/tps63020.pdf",
+  "productUrl": "https://www.ti.com/product/TPS63020",
+  "referenceDesigns": [],
+  "firmware": [],
+  "pairings": [
+    {
+      "id": "espressif/esp32-s3-wroom-1",
+      "note": "3.3 V rail from one Li-ion cell, with headroom for Wi-Fi peaks.",
+      "relation": "power",
+      "evidence": "untested"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.ti.com/product/TPS63020",
+      "title": "TPS63020 buck-boost converter product page"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

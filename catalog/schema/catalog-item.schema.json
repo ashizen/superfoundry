@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ashizen/superfoundry/catalog/schema/catalog-item.schema.json",
+  "title": "Foundry Catalog item",
+  "description": "One chip, pre-certified module or certified board, with certification records that carry their registry verification status.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "kind", "mpn", "manufacturer", "name", "category", "description", "interfaces", "certifications", "referenceDesigns", "firmware", "pairings", "sources", "updatedAt"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9][a-z0-9.-]*$" },
+    "kind": { "enum": ["chip", "module", "board"] },
+    "mpn": { "type": "string", "minLength": 1 },
+    "manufacturer": { "type": "string", "minLength": 1 },
+    "name": { "type": "string", "minLength": 1 },
+    "category": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "description": { "type": "string", "minLength": 10, "maxLength": 600 },
+    "lifecycle": { "enum": ["active", "nrnd", "eol", "unknown"] },
+    "tags": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "chip": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9][a-z0-9.-]*$" },
+    "interfaces": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+    "specs": {
+      "type": "object",
+      "properties": {
+        "core": { "type": "string" },
+        "radios": { "type": "array", "items": { "type": "string" } },
+        "flashMB": { "type": "number", "minimum": 0 },
+        "psramMB": { "type": "number", "minimum": 0 },
+        "ramKB": { "type": "number", "minimum": 0 },
+        "supplyV": { "$ref": "#/$defs/range" },
+        "tempC": { "$ref": "#/$defs/range" },
+        "dimensionsMm": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["w", "l"],
+          "properties": { "w": { "type": "number" }, "l": { "type": "number" }, "h": { "type": "number" } }
+        }
+      }
+    },
+    "antenna": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type"],
+      "properties": {
+        "type": { "enum": ["pcb-trace", "chip", "u.fl", "ipex-mhf4", "external-pad", "none"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "certifications": { "type": "array", "items": { "$ref": "#/$defs/certification" } },
+    "footprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["package"],
+      "properties": {
+        "package": { "type": "string" },
+        "pinCount": { "type": "integer", "minimum": 1 },
+        "kicadSymbol": { "type": "string" },
+        "kicadFootprint": { "type": "string" }
+      }
+    },
+    "datasheetUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "productUrl": { "type": "string", "format": "uri", "pattern": "^https://" },
+    "referenceDesigns": { "type": "array", "items": { "$ref": "#/$defs/link" } },
+    "firmware": {
+      "type": "array",
+      "items": {
+        "allOf": [{ "$ref": "#/$defs/link" }],
+        "properties": {
+          "title": true,
+          "url": true,
+          "license": { "type": "string" },
+          "kind": { "enum": ["sdk", "framework", "driver", "rtos", "example", "application"] }
+        },
+        "unevaluatedProperties": false
+      }
+    },
+    "pairings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "note"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9-]+/[a-z0-9][a-z0-9.-]*$" },
+          "note": { "type": "string" },
+          "relation": { "enum": ["contains", "works-with", "power", "sensor", "peripheral"] },
+          "evidence": { "enum": ["vendor-reference", "official-driver", "community-verified", "untested"] }
+        }
+      }
+    },
+    "stock": {
+      "type": "array",
+      "maxItems": 0,
+      "description": "Distributor stock is fetched live per query and never stored in records."
+    },
+    "sources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/source" } },
+    "updatedAt": { "type": "string", "format": "date" },
+    "reviewedBy": { "type": "string" }
+  },
+  "$defs": {
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["min", "max"],
+      "properties": { "min": { "type": "number" }, "max": { "type": "number" } }
+    },
+    "link": {
+      "type": "object",
+      "required": ["title", "url"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url"],
+      "properties": {
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "title": { "type": "string" },
+        "retrievedAt": { "type": "string", "format": "date" }
+      }
+    },
+    "certification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scheme", "id", "status"],
+      "properties": {
+        "scheme": { "enum": ["FCC", "ISED", "CE"] },
+        "id": { "type": "string", "minLength": 3 },
+        "holder": { "type": "string" },
+        "granteeCode": { "type": "string" },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "status": { "enum": ["verified", "unverified", "mismatch", "declared"] },
+        "verifiedAt": { "type": "string", "format": "date-time" },
+        "verification": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["checkedAt", "registryUrl", "method"],
+          "properties": {
+            "checkedAt": { "type": "string", "format": "date-time" },
+            "registryUrl": { "type": "string", "format": "uri" },
+            "method": { "type": "string" },
+            "registryHolder": { "type": "string" },
+            "note": { "type": "string" }
+          }
+        },
+        "approvalType": { "enum": ["full-modular", "limited-modular", "end-product", "unknown"] },
+        "conditions": { "type": "array", "items": { "type": "string" } },
+        "claimSource": { "$ref": "#/$defs/source" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "verified" } } },
+          "then": { "required": ["verifiedAt", "verification"] }
+        },
+        {
+          "if": { "properties": { "status": { "const": "declared" } } },
+          "then": { "properties": { "scheme": { "const": "CE" } }, "required": ["url"] }
+        },
+        {
+          "if": { "properties": { "scheme": { "const": "CE" } } },
+          "then": { "properties": { "status": { "enum": ["declared", "unverified"] } } }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "sensirion/scd41",
+  "kind": "chip",
+  "mpn": "SCD41",
+  "manufacturer": "Sensirion",
+  "name": "SCD41 CO2 sensor",
+  "category": "sensor-gas",
+  "description": "Photoacoustic true-CO2 sensor (400 to 5,000 ppm) with on-board temperature and humidity compensation, I2C.",
+  "lifecycle": "active",
+  "tags": [
+    "sensor",
+    "co2",
+    "air-quality"
+  ],
+  "interfaces": [
+    "I2C"
+  ],
+  "specs": {
+    "supplyV": {
+      "min": 2.4,
+      "max": 5.5
+    },
+    "dimensionsMm": {
+      "w": 10.1,
+      "l": 10.1,
+      "h": 6.5
+    }
+  },
+  "antenna": {
+    "type": "none"
+  },
+  "certifications": [],
+  "footprint": {
+    "package": "SMD module 10.1 x 10.1 mm"
+  },
+  "productUrl": "https://sensirion.com/products/catalog/SCD41",
+  "referenceDesigns": [],
+  "firmware": [
+    {
+      "title": "Sensirion SCD4x embedded I2C driver",
+      "url": "https://github.com/Sensirion/embedded-i2c-scd4x",
+      "license": "BSD-3-Clause",
+      "kind": "driver"
+    },
+    {
+      "title": "Zephyr RTOS",
+      "url": "https://github.com/zephyrproject-rtos/zephyr",
+      "license": "Apache-2.0",
+      "kind": "rtos"
+    }
+  ],
+  "pairings": [],
+  "sources": [
+    {
+      "url": "https://sensirion.com/products/catalog/SCD41",
+      "title": "SCD41 CO2 sensor product page"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

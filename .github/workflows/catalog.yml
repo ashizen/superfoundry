@@ -1,0 +1,67 @@
+name: catalog
+
+on:
+  pull_request:
+    paths: ["catalog/**", ".github/workflows/catalog.yml"]
+  push:
+    branches: ["main", "claude/**"]
+    paths: ["catalog/**", ".github/workflows/catalog.yml"]
+  schedule:
+    - cron: "17 9 * * 1" # weekly registry re-check, Monday 09:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: catalog
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: catalog/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run validate
+      - run: npm test
+
+  # Link checks hit public vendor sites and the GitHub API, slowly.
+  # They run weekly, on manual dispatch, or on a push whose message has [verify].
+  verify:
+    needs: test
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[verify]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: catalog/package-lock.json
+      - run: npm ci
+      # Certification checks are not run here: the FCC EAS site answers automated
+      # clients with HTTP 403 and ISED's robots.txt disallows the REL search.
+      # Certifications are verified by a person (npm run attest).
+      - name: Check links and firmware licenses
+        run: npm run verify:links
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Re-validate updated records
+        run: npm run validate
+      - name: Diff of updated records
+        run: git diff --stat -- data && git diff -- data > reports/data.diff || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalog-verification
+          path: |
+            catalog/reports/
+            catalog/data/items/

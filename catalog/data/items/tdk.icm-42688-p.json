@@ -1,0 +1,53 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "tdk/icm-42688-p",
+  "kind": "chip",
+  "mpn": "ICM-42688-P",
+  "manufacturer": "TDK InvenSense",
+  "name": "ICM-42688-P 6-axis IMU",
+  "category": "sensor-imu",
+  "description": "Low-noise 6-axis gyroscope and accelerometer for motion tracking, stabilization and drones.",
+  "lifecycle": "active",
+  "tags": [
+    "sensor",
+    "imu",
+    "motion"
+  ],
+  "interfaces": [
+    "SPI",
+    "I2C",
+    "I3C"
+  ],
+  "specs": {
+    "supplyV": {
+      "min": 1.71,
+      "max": 3.6
+    }
+  },
+  "antenna": {
+    "type": "none"
+  },
+  "certifications": [],
+  "footprint": {
+    "package": "LGA-14 2.5x3 mm"
+  },
+  "productUrl": "https://invensense.tdk.com/products/motion-tracking/6-axis/icm-42688-p/",
+  "referenceDesigns": [],
+  "firmware": [
+    {
+      "title": "Zephyr RTOS",
+      "url": "https://github.com/zephyrproject-rtos/zephyr",
+      "license": "Apache-2.0",
+      "kind": "rtos"
+    }
+  ],
+  "pairings": [],
+  "sources": [
+    {
+      "url": "https://invensense.tdk.com/products/motion-tracking/6-axis/icm-42688-p/",
+      "title": "ICM-42688-P 6-axis IMU product page"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

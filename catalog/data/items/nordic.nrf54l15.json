@@ -1,0 +1,69 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "nordic/nrf54l15",
+  "kind": "chip",
+  "mpn": "nRF54L15",
+  "manufacturer": "Nordic Semiconductor",
+  "name": "nRF54L15 SoC",
+  "category": "ble-soc",
+  "description": "Newer-generation Cortex-M33 Bluetooth LE SoC with 1.5 MB non-volatile memory, a RISC-V coprocessor and lower power than the nRF52 series.",
+  "lifecycle": "active",
+  "tags": [
+    "ble",
+    "thread",
+    "low-power",
+    "new"
+  ],
+  "interfaces": [
+    "SPI",
+    "I2C",
+    "I2S",
+    "UART",
+    "PDM",
+    "ADC",
+    "NFC-A",
+    "GPIO"
+  ],
+  "specs": {
+    "core": "Arm Cortex-M33 @ 128 MHz + RISC-V coprocessor",
+    "radios": [
+      "ble-5",
+      "802.15.4"
+    ],
+    "ramKB": 256,
+    "supplyV": {
+      "min": 1.7,
+      "max": 3.6
+    }
+  },
+  "antenna": {
+    "type": "none",
+    "notes": "Bare chip: needs an RF design and its own certification."
+  },
+  "certifications": [],
+  "productUrl": "https://www.nordicsemi.com/Products/nRF54L15",
+  "referenceDesigns": [],
+  "firmware": [
+    {
+      "title": "nRF Connect SDK",
+      "url": "https://github.com/nrfconnect/sdk-nrf",
+      "license": "LicenseRef-Nordic-5-Clause",
+      "kind": "sdk"
+    },
+    {
+      "title": "Zephyr RTOS",
+      "url": "https://github.com/zephyrproject-rtos/zephyr",
+      "license": "Apache-2.0",
+      "kind": "rtos"
+    }
+  ],
+  "pairings": [],
+  "sources": [
+    {
+      "url": "https://www.nordicsemi.com/Products/nRF54L15",
+      "title": "Nordic nRF54L15 product page"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}

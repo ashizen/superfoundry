@@ -1,0 +1,84 @@
+{
+  "$schema": "../../schema/catalog-item.schema.json",
+  "id": "murata/type-1dx",
+  "kind": "module",
+  "mpn": "LBEE5KL1DX-883",
+  "manufacturer": "Murata",
+  "name": "Type 1DX Wi-Fi and Bluetooth module",
+  "category": "wifi-bt-radio-module",
+  "description": "Tiny pre-certified Wi-Fi 4 and Bluetooth 5.1 radio module (Infineon CYW4343W) that pairs with a host MCU or Linux processor over SDIO and UART.",
+  "lifecycle": "active",
+  "tags": [
+    "wifi",
+    "bluetooth",
+    "radio-only",
+    "linux",
+    "pre-certified"
+  ],
+  "interfaces": [
+    "SDIO",
+    "UART",
+    "PCM"
+  ],
+  "specs": {
+    "radios": [
+      "wifi-2.4-n",
+      "bt-5.1"
+    ],
+    "dimensionsMm": {
+      "w": 10.0,
+      "l": 7.2,
+      "h": 1.4
+    },
+    "hostRequired": true
+  },
+  "antenna": {
+    "type": "external-pad",
+    "notes": "Approved only with the antenna types and gains listed in the grant; check before choosing an antenna."
+  },
+  "certifications": [
+    {
+      "scheme": "FCC",
+      "id": "VPYLB1DX",
+      "holder": "Murata Manufacturing Co., Ltd.",
+      "granteeCode": "VPY",
+      "status": "unverified",
+      "approvalType": "unknown",
+      "conditions": [
+        "Antenna must match a type and gain listed in the grant.",
+        "Host label must show 'Contains FCC ID: VPYLB1DX'."
+      ],
+      "claimSource": {
+        "url": "https://www.murata.com/en-us/products/connectivitymodule/wi-fi-bluetooth/overview/lineup/type1dx",
+        "title": "Murata Type 1DX page"
+      }
+    },
+    {
+      "scheme": "ISED",
+      "id": "772C-LB1DX",
+      "holder": "Murata Manufacturing Co., Ltd.",
+      "granteeCode": "772C",
+      "status": "unverified",
+      "approvalType": "unknown",
+      "claimSource": {
+        "url": "https://www.murata.com/en-us/products/connectivitymodule/wi-fi-bluetooth/overview/lineup/type1dx",
+        "title": "Murata Type 1DX page"
+      }
+    }
+  ],
+  "footprint": {
+    "package": "LGA module 10.0 x 7.2 mm"
+  },
+  "productUrl": "https://www.murata.com/en-us/products/connectivitymodule/wi-fi-bluetooth/overview/lineup/type1dx",
+  "referenceDesigns": [],
+  "firmware": [],
+  "pairings": [],
+  "sources": [
+    {
+      "url": "https://www.murata.com/en-us/products/connectivitymodule/wi-fi-bluetooth/overview/lineup/type1dx",
+      "title": "Murata Type 1DX page"
+    }
+  ],
+  "updatedAt": "2026-11-30",
+  "reviewedBy": "seed-unreviewed"
+}
