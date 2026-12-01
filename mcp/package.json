@@ -1,7 +1,7 @@
 {
   "name": "@superfoundry/mcp",
-  "version": "0.1.0",
-  "description": "Foundry Gateway MCP server: search certified chips and modules, and get circuit-board cost and ship-time estimates. No account needed.",
+  "version": "0.2.0",
+  "description": "Foundry Gateway MCP server: where an AI agent gets a gadget made. Certified parts, compliance path, tiered build quotes by reception date, shopping lists, assembly manuals and staged payment plans. No account needed.",
   "license": "UNLICENSED",
   "private": true,
   "type": "module",

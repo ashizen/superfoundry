@@ -1,20 +1,41 @@
 # Foundry Gateway MCP server
 
-One MCP address any AI agent can add, with no account and no key. v1 does two things:
+One MCP address any AI agent can add, with no account and no key. The customer's own agent designs the product; Foundry Gateway answers how it gets made. What is in and out of scope is locked in [`SCOPE.md`](../SCOPE.md).
 
-- **Catalog**: search and read chips, pre-certified radio modules and dev boards, with certification status, reference designs, open firmware and known-good pairings.
-- **Board estimates**: cost and delivery for bare PCBs, stencils and PCB assembly (PCBA), as low/mid/high ranges with typical (p50) and slow-case (p90) dates and a confidence level. Every result is labelled as an estimate, not a quote.
-
-Firm quotes, design checks and orders come later, once partner shops are signed. The payment hook and owner approval are designed here as interfaces and stubs (see [Payments and approval](#payments-and-approval)).
+Every money and date answer is an estimate range until partner shops are signed. Ordering and payments are designed as interfaces and stubs (see [Payments and approval](#payments-and-approval)).
 
 ## Tools
 
 | MCP tool | REST | What it does |
 | --- | --- | --- |
 | `search_catalog` | `GET /v1/catalog/search` | Text search with filters: `kind`, `category`, `manufacturer`, `interfaces`, `radio`, `region` (US, CA, EU), `certified`, `limit`, `cursor` |
-| `get_catalog_item` | `GET /v1/catalog/items/{id}` | Full record for one item |
-| `estimate_board_cost` | `POST /v1/estimates/board` | PCB, stencil and PCBA cost and delivery estimate |
+| `get_catalog_item` | `GET /v1/catalog/items/{id}` | Full record for one item, including grant conditions |
+| `check_compliance` | `POST /v1/compliance/check` | Home-built, marketed product or blocked, with blockers, requirements, label text and module grant conditions |
+| `quote_build` | `POST /v1/quotes/build` | Three fidelity tiers against the reception date: cost range, who builds what where, schedule windows, p50/p90 arrival, whether it makes the date, staged payment plan |
+| `make_shopping_list` | `POST /v1/shopping-list` | Bill of materials for a tier, with prices, where to buy and certification status |
+| `make_assembly_manual` | `POST /v1/manuals/assembly` | Build-it-yourself manual for prototype mode, ending with a compliance page |
+| `estimate_board_cost` | `POST /v1/estimates/board` | Lower-level PCB, stencil and PCBA cost and delivery estimate |
+| `place_order` | `POST /v1/orders` | Stub. Always refuses (HTTP 501); nothing is ordered or charged |
 | `gateway_info` | `GET /v1/info` | What is live, what is coming, how payment and approval will work |
+
+### Build requests
+
+`check_compliance`, `quote_build`, `make_shopping_list` and `make_assembly_manual` take the same request (`src/build/schema.ts`):
+
+```json
+{
+  "mode": "prototype",
+  "description": "talking desk companion",
+  "parts": [{ "id": "espressif/esp32-s3-wroom-1" }, { "id": "tdk/ics-43434" }, { "id": "analog/max98357a" }],
+  "extras": [{ "name": "40 mm 4 ohm speaker", "kind": "speaker" }],
+  "units": 1,
+  "power": "usb",
+  "shipTo": "US",
+  "receptionDate": "2027-01-05"
+}
+```
+
+`receptionDate` is only for `quote_build`; `tier` picks the variant for the shopping list and manual. The compliance rules (`src/build/compliance.ts`) encode the project's reading of 47 CFR 2.803 and 15.23: prototype means self-built, 5 units or fewer, parts bought by the person (no kit), no mains wiring; anything assembled by a partner and shipped for money is commercial. The tier model (`src/build/quote.ts`) reuses the board estimator for the custom board, and in prototype mode the partner builds the board without the radio module, which the person fits.
 
 ## Discovery
 
@@ -51,6 +72,7 @@ Environment variables: `PORT` (default 8787), `FOUNDRY_PUBLIC_URL` (used in link
 ```
 src/
   catalog/     CatalogSource interface, types, in-memory source, fixture data
+  build/       Build requests: compliance path, tiered quotes, shopping list, assembly manual
   estimate/    Board cost and lead-time model (heuristic, versioned)
   payments/    Payment rail and owner-approval interfaces, cap checks, stubs
   core/        Transport-neutral service shared by MCP and REST
@@ -61,7 +83,7 @@ src/
 
 ## Catalog source
 
-The server reads the Foundry Catalog in `/catalog` (the `@superfoundry/catalog` package, linked with `file:../catalog`) through the `CatalogSource` interface (`search`, `get`). `npm install` in `mcp/` also installs and builds the catalog. Set `FOUNDRY_CATALOG=fixture` to use the small fixture in `src/catalog/fixture-data.ts` instead. Tests run on the fixture by default so their expectations stay fixed; `test/real-catalog.test.ts` covers the real catalog. To pass a different source:
+The server reads the Foundry Catalog in `/catalog` (the `@superfoundry/catalog` package, linked with `file:../catalog`) through the `CatalogSource` interface (`search`, `get`). `npm install` in `mcp/` also installs and builds the catalog. Set `FOUNDRY_CATALOG=fixture` to use the 10-item fixture in `src/catalog/fixture-data.ts` instead. The fixture includes an I2S microphone (`tdk/ics-43434`) and a speaker amplifier (`analog/max98357a`) for the worked build example; the real catalog doesn't have those two yet, so a build that names them only fully resolves on the fixture. Tests run on the fixture by default so their expectations stay fixed; `test/real-catalog.test.ts` covers the real catalog. To pass a different source:
 
 ```ts
 const { service } = createGateway({ catalog: myCatalogSource });

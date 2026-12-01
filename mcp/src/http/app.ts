@@ -6,6 +6,7 @@ import type { GatewayService } from "../core/service.js";
 import { createMcpServer } from "../mcp/server.js";
 import { foundryManifest, llmsTxt, mcpServerCard } from "./discovery.js";
 import { buildOpenApi } from "./openapi.js";
+import { RequestError } from "../build/parts.js";
 
 /** Turn query-string values into the types the zod schemas expect. */
 function parseSearchQuery(q: Request["query"]) {
@@ -88,6 +89,26 @@ export function createApp(service: GatewayService, config: GatewayConfig) {
     }
   });
 
+  const post = (path: string, fn: (body: unknown) => unknown) =>
+    app.post(path, async (req, res, next) => {
+      try {
+        res.json(await fn(req.body));
+      } catch (e) {
+        next(e);
+      }
+    });
+  post("/v1/compliance/check", (b) => service.checkCompliance(b));
+  post("/v1/quotes/build", (b) => service.quoteBuild(b));
+  post("/v1/shopping-list", (b) => service.makeShoppingList(b));
+  post("/v1/manuals/assembly", (b) => service.makeAssemblyManual(b));
+  app.post("/v1/orders", (req, res, next) => {
+    try {
+      res.status(501).json(service.placeOrder(req.body ?? {}));
+    } catch (e) {
+      next(e);
+    }
+  });
+
   app.get("/v1/info", (_req, res) => void res.json(service.info()));
 
   // Discovery
@@ -109,6 +130,9 @@ export function createApp(service: GatewayService, config: GatewayConfig) {
   app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
     if (err instanceof ZodError) {
       return void res.status(400).json({ error: "Invalid input", issues: err.issues });
+    }
+    if (err instanceof RequestError) {
+      return void res.status(422).json({ error: err.message });
     }
     if (err && typeof err === "object" && "type" in err && (err as { type: string }).type === "entity.parse.failed") {
       return void res.status(400).json({ error: "Body is not valid JSON" });

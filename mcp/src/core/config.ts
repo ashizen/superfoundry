@@ -8,6 +8,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): GatewayConfig 
   const port = env.PORT ?? "8787";
   return {
     publicUrl: (env.FOUNDRY_PUBLIC_URL ?? `http://localhost:${port}`).replace(/\/+$/, ""),
-    version: "0.1.0",
+    version: "0.2.0",
   };
 }

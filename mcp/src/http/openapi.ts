@@ -2,6 +2,8 @@ import { zodToJsonSchema } from "zod-to-json-schema";
 import type { GatewayConfig } from "../core/config.js";
 import { CatalogSearchInput } from "../core/schemas.js";
 import { BoardEstimateInput } from "../estimate/schema.js";
+import { BuildRequest, ManualInput, PlaceOrderInput, QuoteBuildInput, ShoppingListInput } from "../build/schema.js";
+import { GATEWAY_DESCRIPTION } from "../core/service.js";
 
 const js = (schema: Parameters<typeof zodToJsonSchema>[0]) => {
   const out = zodToJsonSchema(schema, { target: "openApi3", $refStrategy: "none" }) as Record<string, unknown>;
@@ -55,6 +57,73 @@ const summary = {
 
 const link = { type: "object", properties: { title: { type: "string" }, url: { type: "string" } } };
 
+const finding = { type: "object", properties: { code: { type: "string" }, message: { type: "string" }, rule: { type: "string" } } };
+const stagedPayment = {
+  type: "object",
+  properties: {
+    stage: { type: "string", enum: ["design_deposit", "generic_parts", "custom_fabrication", "assembly_and_shipping"] },
+    name: { type: "string" },
+    amount: range,
+    due: { type: "string" },
+    refund: { type: "string" },
+    pointOfNoReturn: { type: "boolean" },
+  },
+};
+const tierQuote = {
+  type: "object",
+  properties: {
+    tier: { type: "string", enum: ["off_the_shelf", "custom_board", "product_grade"] },
+    name: { type: "string" },
+    whatYouGet: { type: "string" },
+    meetsReceptionDate: { type: "string", enum: ["yes", "at_risk", "no"], description: "yes: slow-case date is on time. at_risk: only the typical date is." },
+    cost: {
+      type: "object",
+      properties: {
+        total: range,
+        perUnit: range,
+        lines: { type: "array", items: { allOf: [range, { type: "object", properties: { item: { type: "string" }, stage: { type: "string" } } }] } },
+      },
+    },
+    schedule: {
+      type: "object",
+      properties: {
+        windows: {
+          type: "array",
+          items: { type: "object", properties: { step: { type: "string" }, businessDays: { type: "array", items: { type: "integer" } }, parallel: { type: "boolean" } } },
+        },
+        totalBusinessDays: { type: "object", properties: { p50: { type: "integer" }, p90: { type: "integer" } } },
+        deliveryDate: { type: "object", properties: { p50: { type: "string", format: "date" }, p90: { type: "string", format: "date" } } },
+      },
+    },
+    routing: {
+      type: "array",
+      description: "Who builds what where",
+      items: {
+        type: "object",
+        properties: { piece: { type: "string" }, who: { type: "string" }, where: { type: "string" }, partner: { type: "string", enum: ["you", "distributor", "not_signed"] } },
+      },
+    },
+    paymentPlan: { type: "array", items: stagedPayment },
+    confidence: { type: "string", enum: ["low", "medium", "high"] },
+    notes: { type: "array", items: { type: "string" } },
+  },
+};
+const json = (schema: unknown) => ({ "application/json": { schema } });
+const postOp = (operationId: string, summary: string, description: string, input: Parameters<typeof zodToJsonSchema>[0], out: unknown, extra: Record<string, unknown> = {}) => ({
+  post: {
+    operationId,
+    summary,
+    description,
+    requestBody: { required: true, content: json(js(input)) },
+    responses: {
+      "200": { description: "OK", content: json(out) },
+      "400": { $ref: "#/components/responses/BadRequest" },
+      "422": { $ref: "#/components/responses/Unprocessable" },
+      ...extra,
+    },
+  },
+});
+
 export function buildOpenApi(config: GatewayConfig) {
   const searchSchema = js(CatalogSearchInput) as { properties: Record<string, Record<string, unknown>> };
   const searchParams = Object.entries(searchSchema.properties).map(([name, schema]) => ({
@@ -70,8 +139,7 @@ export function buildOpenApi(config: GatewayConfig) {
     info: {
       title: "Foundry Gateway API",
       version: config.version,
-      description:
-        "Agent-ready catalog of chips and pre-certified modules, and cost and ship-time estimates for circuit boards. The same operations are available as MCP tools at /mcp. All endpoints below are free and need no key. Estimates are ranges with a confidence level, not quotes.",
+      description: `${GATEWAY_DESCRIPTION} The customer's agent designs the product; this API answers how it gets made. The same operations are MCP tools at /mcp. All live endpoints are free and need no key. Money and dates are estimate ranges, not quotes. Scope: https://github.com/ashizen/superfoundry/blob/main/SCOPE.md`,
     },
     servers: [{ url: config.publicUrl }],
     paths: {
@@ -203,6 +271,90 @@ export function buildOpenApi(config: GatewayConfig) {
           },
         },
       },
+      "/v1/compliance/check": postOp(
+        "checkCompliance",
+        "Check the compliance path for a build",
+        "Home-built (prototype), marketed product (commercial) or blocked, with blockers, requirements, warnings, label text and module grant conditions. Planning aid, not legal advice.",
+        BuildRequest,
+        {
+          type: "object",
+          properties: {
+            path: { type: "string", enum: ["home_built", "marketed_product", "blocked"] },
+            summary: { type: "string" },
+            mode: { type: "string" },
+            assembledBy: { type: "string", enum: ["self", "partner"] },
+            hasRadio: { type: "boolean" },
+            blockers: { type: "array", items: finding },
+            requirements: { type: "array", items: finding },
+            warnings: { type: "array", items: finding },
+            labels: { type: "array", items: { type: "string" } },
+            grantConditions: { type: "array", items: { type: "object" } },
+            disclaimer: { type: "string" },
+          },
+        },
+      ),
+      "/v1/quotes/build": postOp(
+        "quoteBuild",
+        "Quote a build as fidelity tiers against the reception date (estimate)",
+        "Three tiers (off_the_shelf, custom_board, product_grade), each with cost range, routing (who builds what where), schedule windows, p50/p90 arrival, whether it makes the reception date, and the staged payment plan.",
+        QuoteBuildInput,
+        {
+          type: "object",
+          properties: {
+            kind: { type: "string", enum: ["estimate"] },
+            isFirmQuote: { type: "boolean", enum: [false] },
+            modelVersion: { type: "string" },
+            tiers: { type: "array", items: tierQuote },
+            recommendation: { type: "object", properties: { tier: { type: "string" }, reason: { type: "string" } } },
+            compliance: { type: "object", properties: { path: { type: "string" }, summary: { type: "string" }, blockers: { type: "array", items: finding } } },
+            excludes: { type: "array", items: { type: "string" } },
+            disclaimer: { type: "string" },
+          },
+        },
+      ),
+      "/v1/shopping-list": postOp(
+        "makeShoppingList",
+        "Make the shopping list (bill of materials) for a tier",
+        "Quantities, price ranges, where to buy, certification status and links. Flags items that are not certified catalog parts.",
+        ShoppingListInput,
+        {
+          type: "object",
+          properties: {
+            kind: { type: "string", enum: ["shopping_list"] },
+            lines: { type: "array", items: { type: "object" } },
+            total: range,
+            notInCatalog: { type: "array", items: { type: "string" } },
+            notes: { type: "array", items: { type: "string" } },
+          },
+        },
+      ),
+      "/v1/manuals/assembly": postOp(
+        "makeAssemblyManual",
+        "Make a build-it-yourself assembly manual (prototype mode)",
+        "Step-by-step manual with tools, warnings and a compliance page. Answers 422 for commercial mode, mains power or a blocked compliance check.",
+        ManualInput,
+        {
+          type: "object",
+          properties: {
+            kind: { type: "string", enum: ["assembly_manual"] },
+            title: { type: "string" },
+            tools: { type: "array", items: { type: "string" } },
+            steps: { type: "array", items: { type: "object" } },
+            compliancePage: { type: "object", properties: { heading: { type: "string" }, lines: { type: "array", items: { type: "string" } } } },
+            markdown: { type: "string" },
+          },
+        },
+      ),
+      "/v1/orders": {
+        post: {
+          operationId: "placeOrder",
+          summary: "Place an order (not live: always answers 501)",
+          requestBody: { required: false, content: json(js(PlaceOrderInput)) },
+          responses: {
+            "501": { description: "Ordering is not live; nothing was ordered or charged", content: json({ type: "object", properties: { status: { type: "string" }, placed: { type: "boolean" }, message: { type: "string" } } }) },
+          },
+        },
+      },
       "/v1/info": {
         get: {
           operationId: "gatewayInfo",
@@ -215,6 +367,10 @@ export function buildOpenApi(config: GatewayConfig) {
       responses: {
         BadRequest: {
           description: "Invalid input",
+          content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } },
+        },
+        Unprocessable: {
+          description: "Well-formed but can't be served as asked (unknown part id, or a manual for a blocked build)",
           content: { "application/json": { schema: { $ref: "#/components/schemas/Error" } } },
         },
         NotFound: {

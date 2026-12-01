@@ -47,13 +47,45 @@ describe("REST", () => {
     expect(bad.status).toBe(400);
   });
 
+  it("serves the build endpoints", async () => {
+    const body = (extra: object) => ({
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ mode: "prototype", parts: [{ id: "espressif/esp32-s3-wroom-1" }], ...extra }),
+    });
+    const c = await fetch(`${base}/v1/compliance/check`, body({}));
+    expect((await c.json()).path).toBe("home_built");
+    const q = await fetch(`${base}/v1/quotes/build`, body({ receptionDate: "2099-01-01" }));
+    expect((await q.json()).tiers).toHaveLength(3);
+    const l = await fetch(`${base}/v1/shopping-list`, body({}));
+    expect((await l.json()).kind).toBe("shopping_list");
+    const m = await fetch(`${base}/v1/manuals/assembly`, body({ power: "mains" }));
+    expect(m.status).toBe(422);
+    const unknown = await fetch(`${base}/v1/compliance/check`, body({ parts: [{ id: "nope/x" }] }));
+    expect(unknown.status).toBe(422);
+    const o = await fetch(`${base}/v1/orders`, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+    expect(o.status).toBe(501);
+  });
+
   it("serves discovery documents", async () => {
     const spec = await (await fetch(`${base}/openapi.json`)).json();
-    expect(Object.keys(spec.paths)).toEqual(["/v1/catalog/search", "/v1/catalog/items/{id}", "/v1/estimates/board", "/v1/info"]);
+    expect(Object.keys(spec.paths)).toEqual([
+      "/v1/catalog/search",
+      "/v1/catalog/items/{id}",
+      "/v1/estimates/board",
+      "/v1/compliance/check",
+      "/v1/quotes/build",
+      "/v1/shopping-list",
+      "/v1/manuals/assembly",
+      "/v1/orders",
+      "/v1/info",
+    ]);
     expect(spec.servers[0].url).toBe("https://gw.test");
     const llms = await (await fetch(`${base}/llms.txt`)).text();
     expect(llms).toMatch(/^# Foundry Gateway/);
     expect(llms).toContain("https://gw.test/mcp");
+    expect(llms).toContain("quote_build");
+    expect(llms).toMatch(/receptionDate/);
     const manifest = await (await fetch(`${base}/.well-known/foundry.json`)).json();
     expect(manifest.account.required).toBe(false);
     const card = await (await fetch(`${base}/.well-known/mcp.json`)).json();
@@ -66,7 +98,27 @@ describe("MCP over HTTP", () => {
     const client = new Client({ name: "test", version: "0" });
     await client.connect(new StreamableHTTPClientTransport(new URL(`${base}/mcp`)));
     const { tools } = await client.listTools();
-    expect(tools.map((t) => t.name).sort()).toEqual(["estimate_board_cost", "gateway_info", "get_catalog_item", "search_catalog"]);
+    expect(tools.map((t) => t.name).sort()).toEqual([
+      "check_compliance",
+      "estimate_board_cost",
+      "gateway_info",
+      "get_catalog_item",
+      "make_assembly_manual",
+      "make_shopping_list",
+      "place_order",
+      "quote_build",
+      "search_catalog",
+    ]);
+
+    const quote = await client.callTool({
+      name: "quote_build",
+      arguments: { mode: "prototype", parts: [{ id: "espressif/esp32-s3-wroom-1" }], receptionDate: "2099-01-01" },
+    });
+    expect(quote.isError).toBeFalsy();
+    expect((quote.content as { text: string }[])[0].text).toMatch(/^ESTIMATE \(not a quote\)\. Off-the-shelf/);
+
+    const order = await client.callTool({ name: "place_order", arguments: {} });
+    expect((order.structuredContent as { placed: boolean }).placed).toBe(false);
 
     const est = await client.callTool({
       name: "estimate_board_cost",
