@@ -1,0 +1,1002 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Foundry Gateway API",
+    "version": "0.1.0",
+    "description": "Agent-ready catalog of chips and pre-certified modules, and cost and ship-time estimates for circuit boards. The same operations are available as MCP tools at /mcp. All endpoints below are free and need no key. Estimates are ranges with a confidence level, not quotes."
+  },
+  "servers": [
+    {
+      "url": "https://gateway.superfoundry.example"
+    }
+  ],
+  "paths": {
+    "/v1/catalog/search": {
+      "get": {
+        "operationId": "searchCatalog",
+        "summary": "Search chips, modules and dev boards",
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": false,
+            "description": "Free text, e.g. 'wifi camera module' or an MPN",
+            "schema": {
+              "type": "string",
+              "maxLength": 200
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "chip",
+                "module",
+                "board"
+              ]
+            }
+          },
+          {
+            "name": "category",
+            "in": "query",
+            "required": false,
+            "description": "Exact category, e.g. 'wifi-ble-module' or 'mcu'",
+            "schema": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          {
+            "name": "manufacturer",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          {
+            "name": "interfaces",
+            "in": "query",
+            "required": false,
+            "description": "Item must expose all of these, e.g. ['I2C', 'SPI']",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "maxItems": 10
+            }
+          },
+          {
+            "name": "radio",
+            "in": "query",
+            "required": false,
+            "description": "Radio prefix, e.g. 'wifi', 'ble', '802.15.4'",
+            "schema": {
+              "type": "string",
+              "maxLength": 20
+            }
+          },
+          {
+            "name": "region",
+            "in": "query",
+            "required": false,
+            "description": "Only items certified for this market: US and CA need an FCC or ISED ID verified against the registry; EU needs a CE declaration on file",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "US",
+                "CA",
+                "EU"
+              ]
+            }
+          },
+          {
+            "name": "certified",
+            "in": "query",
+            "required": false,
+            "description": "true: only certified items (for region if given). false: only items with none. Defaults to true when region is set.",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 10
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "nextCursor from a previous page",
+            "schema": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "items",
+                    "total"
+                  ],
+                  "properties": {
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "kind",
+                          "mpn",
+                          "manufacturer",
+                          "name",
+                          "category",
+                          "description",
+                          "certifications"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "example": "espressif/esp32-s3-wroom-1"
+                          },
+                          "kind": {
+                            "type": "string",
+                            "enum": [
+                              "chip",
+                              "module",
+                              "board"
+                            ]
+                          },
+                          "interfaces": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            }
+                          },
+                          "certifiedRegions": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "US",
+                                "CA",
+                                "EU"
+                              ]
+                            }
+                          },
+                          "mpn": {
+                            "type": "string"
+                          },
+                          "manufacturer": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "category": {
+                            "type": "string"
+                          },
+                          "description": {
+                            "type": "string"
+                          },
+                          "certifications": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "required": [
+                                "scheme",
+                                "id",
+                                "status",
+                                "note"
+                              ],
+                              "properties": {
+                                "scheme": {
+                                  "type": "string",
+                                  "enum": [
+                                    "FCC",
+                                    "ISED",
+                                    "CE"
+                                  ]
+                                },
+                                "id": {
+                                  "type": "string"
+                                },
+                                "status": {
+                                  "type": "string",
+                                  "enum": [
+                                    "verified",
+                                    "unverified",
+                                    "mismatch",
+                                    "declared"
+                                  ],
+                                  "description": "FCC/ISED: only 'verified' means the ID was checked against the registry. CE: 'declared' means a maker's Declaration of Conformity is on file."
+                                },
+                                "holder": {
+                                  "type": "string"
+                                },
+                                "conditions": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "string"
+                                  },
+                                  "description": "Modular approval limits, such as antenna type"
+                                },
+                                "approvalType": {
+                                  "type": "string",
+                                  "enum": [
+                                    "full-modular",
+                                    "limited-modular",
+                                    "end-product",
+                                    "unknown"
+                                  ]
+                                },
+                                "url": {
+                                  "type": "string"
+                                },
+                                "claimSource": {
+                                  "type": "object",
+                                  "properties": {
+                                    "url": {
+                                      "type": "string"
+                                    },
+                                    "title": {
+                                      "type": "string"
+                                    },
+                                    "retrievedAt": {
+                                      "type": "string"
+                                    }
+                                  }
+                                },
+                                "verifiedAt": {
+                                  "type": "string",
+                                  "format": "date"
+                                },
+                                "note": {
+                                  "type": "string",
+                                  "description": "Plain-language status for showing to a person"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "nextCursor": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/v1/catalog/items/{id}": {
+      "get": {
+        "operationId": "getCatalogItem",
+        "summary": "Get one catalog item",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Catalog id such as espressif/esp32-s3-wroom-1 (the slash is part of the path), or an exact MPN",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The item",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "kind",
+                        "mpn",
+                        "manufacturer",
+                        "name",
+                        "category",
+                        "description",
+                        "certifications"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "example": "espressif/esp32-s3-wroom-1"
+                        },
+                        "kind": {
+                          "type": "string",
+                          "enum": [
+                            "chip",
+                            "module",
+                            "board"
+                          ]
+                        },
+                        "interfaces": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "certifiedRegions": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "US",
+                              "CA",
+                              "EU"
+                            ]
+                          }
+                        },
+                        "mpn": {
+                          "type": "string"
+                        },
+                        "manufacturer": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "category": {
+                          "type": "string"
+                        },
+                        "description": {
+                          "type": "string"
+                        },
+                        "certifications": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "scheme",
+                              "id",
+                              "status",
+                              "note"
+                            ],
+                            "properties": {
+                              "scheme": {
+                                "type": "string",
+                                "enum": [
+                                  "FCC",
+                                  "ISED",
+                                  "CE"
+                                ]
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "status": {
+                                "type": "string",
+                                "enum": [
+                                  "verified",
+                                  "unverified",
+                                  "mismatch",
+                                  "declared"
+                                ],
+                                "description": "FCC/ISED: only 'verified' means the ID was checked against the registry. CE: 'declared' means a maker's Declaration of Conformity is on file."
+                              },
+                              "holder": {
+                                "type": "string"
+                              },
+                              "conditions": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                },
+                                "description": "Modular approval limits, such as antenna type"
+                              },
+                              "approvalType": {
+                                "type": "string",
+                                "enum": [
+                                  "full-modular",
+                                  "limited-modular",
+                                  "end-product",
+                                  "unknown"
+                                ]
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "claimSource": {
+                                "type": "object",
+                                "properties": {
+                                  "url": {
+                                    "type": "string"
+                                  },
+                                  "title": {
+                                    "type": "string"
+                                  },
+                                  "retrievedAt": {
+                                    "type": "string"
+                                  }
+                                }
+                              },
+                              "verifiedAt": {
+                                "type": "string",
+                                "format": "date"
+                              },
+                              "note": {
+                                "type": "string",
+                                "description": "Plain-language status for showing to a person"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "interfaces": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "footprint": {
+                          "type": "object",
+                          "properties": {
+                            "package": {
+                              "type": "string"
+                            },
+                            "pinCount": {
+                              "type": "integer"
+                            },
+                            "kicadSymbol": {
+                              "type": "string"
+                            },
+                            "kicadFootprint": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "datasheetUrl": {
+                          "type": "string"
+                        },
+                        "referenceDesigns": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "title": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "firmware": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "title": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "pairings": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "note": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/v1/estimates/board": {
+      "post": {
+        "operationId": "estimateBoardCost",
+        "summary": "Estimate circuit board cost and delivery (not a quote)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000,
+                    "description": "Number of boards"
+                  },
+                  "widthMm": {
+                    "type": "number",
+                    "minimum": 5,
+                    "maximum": 600,
+                    "description": "Board width in mm"
+                  },
+                  "heightMm": {
+                    "type": "number",
+                    "minimum": 5,
+                    "maximum": 600,
+                    "description": "Board height in mm"
+                  },
+                  "layers": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "enum": [
+                          1
+                        ]
+                      },
+                      {
+                        "type": "number",
+                        "enum": [
+                          2
+                        ]
+                      },
+                      {
+                        "type": "number",
+                        "enum": [
+                          4
+                        ]
+                      },
+                      {
+                        "type": "number",
+                        "enum": [
+                          6
+                        ]
+                      },
+                      {
+                        "type": "number",
+                        "enum": [
+                          8
+                        ]
+                      },
+                      {
+                        "type": "number",
+                        "enum": [
+                          10
+                        ]
+                      }
+                    ],
+                    "default": 2
+                  },
+                  "thicknessMm": {
+                    "type": "number",
+                    "minimum": 0.4,
+                    "maximum": 3.2,
+                    "default": 1.6
+                  },
+                  "finish": {
+                    "type": "string",
+                    "enum": [
+                      "HASL",
+                      "HASL_LEAD_FREE",
+                      "ENIG"
+                    ],
+                    "default": "HASL_LEAD_FREE"
+                  },
+                  "solderMaskColor": {
+                    "type": "string",
+                    "enum": [
+                      "green",
+                      "black",
+                      "white",
+                      "blue",
+                      "red",
+                      "other"
+                    ],
+                    "default": "green"
+                  },
+                  "stencil": {
+                    "type": "boolean",
+                    "default": false,
+                    "description": "Add a solder paste stencil"
+                  },
+                  "assembly": {
+                    "type": "object",
+                    "properties": {
+                      "sides": {
+                        "anyOf": [
+                          {
+                            "type": "number",
+                            "enum": [
+                              1
+                            ]
+                          },
+                          {
+                            "type": "number",
+                            "enum": [
+                              2
+                            ]
+                          }
+                        ],
+                        "default": 1
+                      },
+                      "uniqueParts": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 500,
+                        "description": "Distinct BOM lines to place"
+                      },
+                      "smtJointsPerBoard": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 20000,
+                        "description": "SMT solder joints (pads) per board"
+                      },
+                      "thtJointsPerBoard": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 2000,
+                        "default": 0,
+                        "description": "Through-hole joints per board"
+                      },
+                      "partsCostPerBoardUsd": {
+                        "type": "number",
+                        "minimum": 0,
+                        "description": "Component cost per board, if known. Leave out to estimate assembly labour only."
+                      }
+                    },
+                    "required": [
+                      "uniqueParts",
+                      "smtJointsPerBoard"
+                    ],
+                    "additionalProperties": false,
+                    "description": "Include for PCB assembly (PCBA). Leave out for bare boards."
+                  },
+                  "shipTo": {
+                    "type": "string",
+                    "enum": [
+                      "US",
+                      "CA",
+                      "EU",
+                      "UK",
+                      "AU",
+                      "OTHER"
+                    ],
+                    "default": "US"
+                  },
+                  "shipping": {
+                    "type": "string",
+                    "enum": [
+                      "economy",
+                      "express"
+                    ],
+                    "default": "express"
+                  },
+                  "speed": {
+                    "type": "string",
+                    "enum": [
+                      "standard",
+                      "fast"
+                    ],
+                    "default": "standard",
+                    "description": "fast = expedited fabrication"
+                  }
+                },
+                "required": [
+                  "quantity",
+                  "widthMm",
+                  "heightMm"
+                ],
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Estimate with ranges and confidence",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "isFirmQuote",
+                    "cost",
+                    "leadTime",
+                    "confidence",
+                    "disclaimer"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "estimate"
+                      ]
+                    },
+                    "isFirmQuote": {
+                      "type": "boolean",
+                      "enum": [
+                        false
+                      ]
+                    },
+                    "modelVersion": {
+                      "type": "string"
+                    },
+                    "currency": {
+                      "type": "string",
+                      "enum": [
+                        "USD"
+                      ]
+                    },
+                    "cost": {
+                      "type": "object",
+                      "properties": {
+                        "total": {
+                          "type": "object",
+                          "required": [
+                            "low",
+                            "mid",
+                            "high"
+                          ],
+                          "properties": {
+                            "low": {
+                              "type": "number"
+                            },
+                            "mid": {
+                              "type": "number"
+                            },
+                            "high": {
+                              "type": "number"
+                            }
+                          }
+                        },
+                        "perBoard": {
+                          "type": "object",
+                          "required": [
+                            "low",
+                            "mid",
+                            "high"
+                          ],
+                          "properties": {
+                            "low": {
+                              "type": "number"
+                            },
+                            "mid": {
+                              "type": "number"
+                            },
+                            "high": {
+                              "type": "number"
+                            }
+                          }
+                        },
+                        "lines": {
+                          "type": "array",
+                          "items": {
+                            "allOf": [
+                              {
+                                "type": "object",
+                                "required": [
+                                  "low",
+                                  "mid",
+                                  "high"
+                                ],
+                                "properties": {
+                                  "low": {
+                                    "type": "number"
+                                  },
+                                  "mid": {
+                                    "type": "number"
+                                  },
+                                  "high": {
+                                    "type": "number"
+                                  }
+                                }
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "item": {
+                                    "type": "string"
+                                  }
+                                }
+                              }
+                            ]
+                          }
+                        },
+                        "excludes": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "leadTime": {
+                      "type": "object",
+                      "properties": {
+                        "fabricationBusinessDays": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer"
+                          }
+                        },
+                        "assemblyBusinessDays": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer"
+                          },
+                          "nullable": true
+                        },
+                        "shippingBusinessDays": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer"
+                          }
+                        },
+                        "totalBusinessDays": {
+                          "type": "object",
+                          "properties": {
+                            "p50": {
+                              "type": "integer"
+                            },
+                            "p90": {
+                              "type": "integer"
+                            }
+                          }
+                        },
+                        "deliveryDate": {
+                          "type": "object",
+                          "properties": {
+                            "p50": {
+                              "type": "string",
+                              "format": "date"
+                            },
+                            "p90": {
+                              "type": "string",
+                              "format": "date"
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "confidence": {
+                      "type": "string",
+                      "enum": [
+                        "low",
+                        "medium",
+                        "high"
+                      ]
+                    },
+                    "confidenceReasons": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "assumptions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "disclaimer": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          }
+        }
+      }
+    },
+    "/v1/info": {
+      "get": {
+        "operationId": "gatewayInfo",
+        "summary": "Live and upcoming capabilities, payment methods and owner-approval model",
+        "responses": {
+          "200": {
+            "description": "Gateway description",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "BadRequest": {
+        "description": "Invalid input",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "Not found",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  }
+}
