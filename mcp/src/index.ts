@@ -1,4 +1,4 @@
-export { createGateway } from "./gateway.js";
+export { createGateway, defaultCatalog } from "./gateway.js";
 export { GatewayService } from "./core/service.js";
 export { loadConfig, type GatewayConfig } from "./core/config.js";
 export { createMcpServer, SERVER_INSTRUCTIONS } from "./mcp/server.js";
